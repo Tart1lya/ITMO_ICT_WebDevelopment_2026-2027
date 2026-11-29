@@ -1,0 +1,1925 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr2/report/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Отчёт - Веб-программирование. Артемов Илья. K3341</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no3-django-rest-framework" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Артемов Илья. K3341" class="md-header__button md-logo" aria-label="Веб-программирование. Артемов Илья. K3341" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Артемов Илья. K3341
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Отчёт
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Артемов Илья. K3341" class="md-nav__button md-logo" aria-label="Веб-программирование. Артемов Илья. K3341" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Артемов Илья. K3341
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание и программное обеспечение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 3.1. Запросы Django ORM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практическая работа 3.1. Запросы Django ORM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Создание объектов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фильтрация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Агрегация и сортировка
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-api-django-rest-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 3.2. API на Django REST Framework
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практическая работа 3.2. API на Django REST Framework">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Адреса API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пример работы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Лабораторная часть. Вариант 3 - завуч школы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Лабораторная часть. Вариант 3 - завуч школы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CRUD и сериализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные GET-ответы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитические запросы варианта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ведомость успеваемости
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверки целостности
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск на macOS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Запуск на macOS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск подготовленных проектов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практические работы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Повторное развёртывание из исходного кода
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Соответствие требованиям максимального балла
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка результата
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание и программное обеспечение
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура работы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 3.1. Запросы Django ORM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практическая работа 3.1. Запросы Django ORM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Создание объектов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фильтрация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Агрегация и сортировка
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-api-django-rest-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 3.2. API на Django REST Framework
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Практическая работа 3.2. API на Django REST Framework">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Адреса API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Пример работы
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Лабораторная часть. Вариант 3 - завуч школы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Лабораторная часть. Вариант 3 - завуч школы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Модель данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CRUD и сериализация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вложенные GET-ответы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аналитические запросы варианта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ведомость успеваемости
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверки целостности
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#djoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Djoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск на macOS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Запуск на macOS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск подготовленных проектов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практические работы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Повторное развёртывание из исходного кода
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Соответствие требованиям максимального балла
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверка результата
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no3-django-rest-framework">Лабораторная работа №3. Django REST Framework</h1>
+<p>Выполнил. Артемов Илья, группа K3341. Вариант 3. Завуч школы.</p>
+<h2 id="_1">Цель работы</h2>
+<p>Изучить разработку REST API средствами Django REST Framework. Научиться выполнять выборки и агрегацию через Django ORM, описывать сериализаторы, обрабатывать запросы и настраивать авторизацию.</p>
+<h2 id="_2">Задание и программное обеспечение</h2>
+<p>Задача. Выполнить практические работы <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab3/practice1/">3.1</a> и <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab3/practice2/">3.2</a>. Согласовать модель данных с преподавателем и реализовать API по <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab3/assignment/">варианту 3</a>. Использовать Django, Django REST Framework, PostgreSQL и Djoser. Оформить отчёт средствами MkDocs.</p>
+<h2 id="_3">Структура работы</h2>
+<p>Код находится в <code>students/k3341/Artemov_Ilya/laboratory_work_3/</code>. В практике 3.1 используются модели автовладельцев из второй лабораторной. Для практики 3.2 создан проект с API воинов. Лабораторная часть выполнена в проекте <code>school_api</code>.</p>
+<div class="highlight"><pre><span></span><code>laboratory_work_3/
+├── .gitignore
+├── requirements.txt
+├── model.md              # проект модели данных варианта 3
+├── schema.dbml            # таблицы PostgreSQL, поля и ограничения
+├── schema.png             # диаграмма со связями между столбцами
+├── practice_3_1/
+│   └── queries.py        # создание объектов, выборки и агрегация ORM
+├── practice_3_2/
+│   ├── manage.py
+│   ├── warriors_project/ # настройки и маршруты
+│   └── warriors_app/     # модели, миграции, сериализаторы, API, набор данных
+└── school_api/
+    ├── manage.py
+    ├── .env.example
+    ├── config/           # PostgreSQL, DRF, Djoser и URL проекта
+    └── school/           # ORM, CRUD, аналитика, PDF, admin, тесты
+</code></pre></div>
+<h2 id="31-django-orm">Практическая работа 3.1. Запросы Django ORM</h2>
+<p>Задача. Заполнить базу учебными данными и выполнить запросы на фильтрацию, подсчёт и сортировку.</p>
+<p>В скрипте <code>queries.py</code> используются четыре модели из второй работы. Это <code>CarOwner</code>, <code>Car</code>, <code>DriverLicense</code> и <code>Ownership</code>. Обратные связи заданы в моделях через <code>related_name</code>. Скрипт запускается через <code>manage.py shell</code> проекта <code>laboratory_work_2/practice_django</code> с отдельной базой PostgreSQL.</p>
+<h3 id="_4">Создание объектов</h3>
+<p>В базу добавлены 7 автовладельцев, 7 удостоверений, 6 автомобилей и 14 записей о владении. У каждого владельца одно удостоверение и от одного до трёх разных автомобилей. Владельцы и автомобили связаны отношением "многие ко многим" через <code>Ownership</code>, где хранятся даты владения. Перед сохранением <code>full_clean()</code> проверяет, в частности, что периоды одного автомобиля не пересекаются.</p>
+<p>При повторном запуске скрипт находит уже созданные записи по тем же ключам. После каждого запуска он выводит автомобили, владельцев, удостоверения и периоды владения.</p>
+<h3 id="_5">Фильтрация</h3>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Django ORM</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Автомобили Toyota</td>
+<td><code>cars.filter(brand="Toyota")</code></td>
+<td>Camry и Corolla</td>
+</tr>
+<tr>
+<td>Владельцы с именем Олег</td>
+<td><code>owners.filter(first_name="Олег")</code></td>
+<td>Олег Орлов и Олег Смирнов</td>
+</tr>
+<tr>
+<td>Удостоверение случайного владельца</td>
+<td><code>owners.order_by("?").values_list("id", flat=True).first()</code>, затем <code>DriverLicense.objects.get(owner_id=owner_id)</code></td>
+<td>Например, для владельца с <code>id=6</code> получен объект <code>DriverLicense</code> № 3100000006</td>
+</tr>
+<tr>
+<td>Владельцы красных машин</td>
+<td><code>owners.filter(cars__color="красный").distinct()</code></td>
+<td>Волкова, Кузнецов, Лебедев, Орлов, Смирнов</td>
+</tr>
+<tr>
+<td>Владение с 2010 года</td>
+<td><code>owners.filter(ownerships__start_date__year=2010).distinct()</code></td>
+<td>Смирнов и Соколова</td>
+</tr>
+</tbody>
+</table>
+<p>Связь <code>cars</code> даёт доступ к автомобилям владельца. По связи <code>ownerships</code> выполняется фильтрация по датам владения. Через <code>driver_licenses</code> запрашиваются сведения об удостоверениях.</p>
+<h3 id="_6">Агрегация и сортировка</h3>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Метод</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дата выдачи самого старого удостоверения</td>
+<td><code>aggregate(oldest=Min("issue_date"))</code></td>
+<td>01.05.2008</td>
+</tr>
+<tr>
+<td>Последняя дата начала владения автомобилем модели Camry</td>
+<td><code>filter(car__model_name="Camry").aggregate(latest=Max("start_date"))</code></td>
+<td>01.01.2023</td>
+</tr>
+<tr>
+<td>Число автомобилей каждого владельца</td>
+<td><code>annotate(car_count=Count("cars", distinct=True))</code></td>
+<td>Смирнов - 3, Волкова - 2, Орлов - 1, Белова - 2, Кузнецов - 2, Соколова - 1, Лебедев - 3</td>
+</tr>
+<tr>
+<td>Число автомобилей каждой марки</td>
+<td><code>values("brand").annotate(car_count=Count("id")).order_by("brand")</code></td>
+<td>Hyundai - 1, Kia - 2, Lada - 1, Toyota - 2</td>
+</tr>
+<tr>
+<td>Владельцы по дате выдачи удостоверения</td>
+<td><code>annotate(first_issue=Min("driver_licenses__issue_date")).order_by("first_issue", "pk").distinct()</code></td>
+<td>Смирнов, Соколова, Волкова, Орлов, Кузнецов, Белова, Лебедев</td>
+</tr>
+</tbody>
+</table>
+<h2 id="32-api-django-rest-framework">Практическая работа 3.2. API на Django REST Framework</h2>
+<p>Задача. Реализовать просмотр и добавление умений, вывести списки воинов с профессиями и умениями. Добавить просмотр, изменение и удаление воина по идентификатору.</p>
+<h3 id="_7">Модель данных</h3>
+<p>Проект использует SQLite, как в примере практики. В <code>Profession</code> хранятся название и описание профессии, в <code>Skill</code> - название умения. У <code>Warrior</code> есть имя, раса, уровень и необязательная профессия. Воины и умения связаны отношением "многие ко многим" через <code>SkillOfWarrior</code>. Эта модель хранит уровень владения умением. Пара "воин, умение" уникальна.</p>
+<h3 id="api">Адреса API</h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Эндпоинт</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/war/skills/</code></td>
+<td>Список умений (<code>200</code>)</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/war/skills/</code></td>
+<td>Создание умения по полю <code>title</code> (<code>201</code>)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/war/warriors/professions/</code></td>
+<td>Список воинов с полными сведениями о профессиях (<code>200</code>)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/war/warriors/skills/</code></td>
+<td>Список воинов с умениями и уровнем владения каждым (<code>200</code>)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/war/warriors/&lt;id&gt;/</code></td>
+<td>Воин с профессией и умениями (<code>200</code>)</td>
+</tr>
+<tr>
+<td><code>PUT</code>, <code>PATCH</code></td>
+<td><code>/war/warriors/&lt;id&gt;/</code></td>
+<td>Обновлённая запись воина (<code>200</code>)</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/war/warriors/&lt;id&gt;/</code></td>
+<td>Удаление воина (<code>204</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Для просмотра и добавления умений используется <code>APIView</code>. Списки воинов обрабатывает <code>ListAPIView</code>, запросы к записи отдельного воина - <code>RetrieveUpdateDestroyAPIView</code>. Профессии загружаются вместе с воинами через <code>select_related()</code>. Через <code>prefetch_related()</code> одним дополнительным запросом загружаются записи <code>SkillOfWarrior</code> и связанные умения. Сериализатор выводит эти данные вместе с воином в одном HTTP-ответе.</p>
+<h3 id="_8">Пример работы</h3>
+<p>Запрос <code>PATCH</code> частично обновляет запись воина. Поле <code>profession_id</code> задаёт профессию, а <code>skill_levels</code> заменяет список умений целиком. Оба поля можно опустить. Чтобы удалить связь с профессией, передаётся <code>profession_id: null</code>. Чтобы очистить список умений, передаётся <code>skill_levels: []</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"profession_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"skill_levels"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"skill"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">35</span><span class="p">}]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Если переданы неверные данные, сервер возвращает HTTP 400. Если воин не найден, возвращается HTTP 404. При удалении воина удаляются его связи <code>SkillOfWarrior</code>. Записи умений остаются в справочнике.</p>
+<h2 id="3-">Лабораторная часть. Вариант 3 - завуч школы</h2>
+<p>Задача. Реализовать API для учёта учителей, учеников, классов, предметов, четвертей, расписания и успеваемости. Добавить пять запросов по варианту и формирование ведомости успеваемости.</p>
+<p>Перед реализацией схема доработана по замечаниям преподавателя. Описание предметной области и схема приведены в <a href="https://docs.google.com/document/d/1-ZhWG2yUgJhescTzgv9bwudj4bLvTN-dHJG6E0gdJVY">документе для согласования</a>.</p>
+<h3 id="_9">Модель данных</h3>
+<p>Кабинет проведения хранится у урока в <code>lesson.classroom_id</code>. У учителя кабинет необязателен и хранится в <code>teacher.assigned_classroom_id</code>. У учителя также указываются квалификация и должность. Закреплённый учитель задаётся в <code>teaching_assignment.teacher_id</code>. Когда урок проводит другой учитель, его идентификатор записывается в <code>lesson.actual_teacher_id</code>. Если замены нет, урок проводит закреплённый учитель.</p>
+<p>В приложении описаны десять моделей.</p>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Таблица PostgreSQL</th>
+<th>Поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Classroom</code></td>
+<td><code>classroom</code></td>
+<td><code>id</code>, <code>number</code>, <code>kind</code></td>
+</tr>
+<tr>
+<td><code>Teacher</code></td>
+<td><code>teacher</code></td>
+<td><code>id</code>, <code>last_name</code>, <code>first_name</code>, <code>patronymic</code>, <code>qualification</code>, <code>role</code>, <code>assigned_classroom_id</code></td>
+</tr>
+<tr>
+<td><code>Subject</code></td>
+<td><code>subject</code></td>
+<td><code>id</code>, <code>name</code></td>
+</tr>
+<tr>
+<td><code>SchoolClass</code></td>
+<td><code>school_class</code></td>
+<td><code>id</code>, <code>label</code>, <code>academic_year</code>, <code>class_teacher_id</code></td>
+</tr>
+<tr>
+<td><code>Quarter</code></td>
+<td><code>quarter</code></td>
+<td><code>id</code>, <code>academic_year</code>, <code>number</code>, <code>starts_on</code>, <code>ends_on</code></td>
+</tr>
+<tr>
+<td><code>Student</code></td>
+<td><code>student</code></td>
+<td><code>id</code>, <code>last_name</code>, <code>first_name</code>, <code>sex</code></td>
+</tr>
+<tr>
+<td><code>TeachingAssignment</code></td>
+<td><code>teaching_assignment</code></td>
+<td><code>id</code>, <code>school_class_id</code>, <code>subject_id</code>, <code>quarter_id</code>, <code>teacher_id</code></td>
+</tr>
+<tr>
+<td><code>Enrollment</code></td>
+<td><code>enrollment</code></td>
+<td><code>id</code>, <code>student_id</code>, <code>school_class_id</code>, <code>quarter_id</code></td>
+</tr>
+<tr>
+<td><code>Lesson</code></td>
+<td><code>lesson</code></td>
+<td><code>id</code>, <code>teaching_assignment_id</code>, <code>classroom_id</code>, <code>actual_teacher_id</code>, <code>weekday</code>, <code>lesson_number</code></td>
+</tr>
+<tr>
+<td><code>QuarterGrade</code></td>
+<td><code>quarter_grade</code></td>
+<td><code>id</code>, <code>enrollment_id</code>, <code>teaching_assignment_id</code>, <code>value</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Схема базы данных завуча школы" src="../images/schema.png" /></p>
+<p>Для идентификаторов используется <code>AutoField</code>, для целочисленных значений - <code>IntegerField</code>. Ученик зачисляется в класс на четверть через <code>Enrollment</code>. Для пары "ученик, четверть" допускается одно зачисление. Оценка связана с зачислением и назначением по предмету. Класс и четверть у зачисления и назначения должны совпадать. Допустимые оценки от 2 до 5. Четверти не пересекаются. Дни начала и окончания входят в период.</p>
+<p>Учителя и предметы связаны отношением "многие ко многим" через <code>TeachingAssignment</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">subjects</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">(</span>
+    <span class="s2">"Subject"</span><span class="p">,</span>
+    <span class="n">through</span><span class="o">=</span><span class="s2">"TeachingAssignment"</span><span class="p">,</span>
+    <span class="n">through_fields</span><span class="o">=</span><span class="p">(</span><span class="s2">"teacher"</span><span class="p">,</span> <span class="s2">"subject"</span><span class="p">),</span>
+    <span class="n">related_name</span><span class="o">=</span><span class="s2">"teachers"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Промежуточная модель <code>TeachingAssignment</code> также хранит класс и четверть. Для обратных связей используются имена <code>teaching_assignments</code>, <code>enrollments</code>, <code>grades</code>, <code>lessons</code>, <code>supervised_classes</code> и <code>replacement_lessons</code>. Запрос <code>teacher.teaching_assignments.filter(quarter=quarter)</code> возвращает назначения учителя на четверть. Запрос <code>school_class.enrollments.filter(quarter=quarter)</code> возвращает состав класса.</p>
+<p>Параметры подключения к PostgreSQL заданы в <code>config/settings.py</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">DATABASES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"default"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"ENGINE"</span><span class="p">:</span> <span class="s2">"django.db.backends.postgresql"</span><span class="p">,</span>
+    <span class="s2">"NAME"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DB_NAME"</span><span class="p">,</span> <span class="s2">"web_lab3_school"</span><span class="p">),</span>
+    <span class="s2">"USER"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DB_USER"</span><span class="p">,</span> <span class="s2">"web_lab3"</span><span class="p">),</span>
+    <span class="s2">"PASSWORD"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DB_PASSWORD"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+    <span class="s2">"HOST"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DB_HOST"</span><span class="p">,</span> <span class="s2">"127.0.0.1"</span><span class="p">),</span>
+    <span class="s2">"PORT"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DB_PORT"</span><span class="p">,</span> <span class="s2">"55433"</span><span class="p">),</span>
+<span class="p">}}</span>
+</code></pre></div>
+<p>Секретный ключ и параметры локальной базы читаются из <code>school_api/.env</code>. В <code>.gitignore</code> указаны <code>.env</code>, виртуальное окружение, локальный кластер PostgreSQL, база SQLite практики и кеш Python.</p>
+<h3 id="crud">CRUD и сериализация</h3>
+<p>Для десяти ресурсов через <code>ModelViewSet</code> реализованы создание, просмотр, изменение и удаление записей. Адреса приведены относительно <code>/api/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Адрес относительно <code>/api/</code></th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>&lt;ресурс&gt;/</code></td>
+<td>Список объектов</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>&lt;ресурс&gt;/</code></td>
+<td>Создание объекта</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>&lt;ресурс&gt;/&lt;id&gt;/</code></td>
+<td>Объект по id</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>&lt;ресурс&gt;/&lt;id&gt;/</code></td>
+<td>Обновление с передачей обязательных полей</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>&lt;ресурс&gt;/&lt;id&gt;/</code></td>
+<td>Частичное изменение</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>&lt;ресурс&gt;/&lt;id&gt;/</code></td>
+<td>Удаление</td>
+</tr>
+</tbody>
+</table>
+<p>Вместо <code>&lt;ресурс&gt;</code> подставляется адрес из таблицы.</p>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classrooms</code></td>
+<td>Кабинеты</td>
+</tr>
+<tr>
+<td><code>teachers</code></td>
+<td>Учителя</td>
+</tr>
+<tr>
+<td><code>subjects</code></td>
+<td>Предметы</td>
+</tr>
+<tr>
+<td><code>classes</code></td>
+<td>Учебные классы</td>
+</tr>
+<tr>
+<td><code>quarters</code></td>
+<td>Четверти</td>
+</tr>
+<tr>
+<td><code>students</code></td>
+<td>Ученики</td>
+</tr>
+<tr>
+<td><code>teaching-assignments</code></td>
+<td>Назначения учителей</td>
+</tr>
+<tr>
+<td><code>enrollments</code></td>
+<td>Зачисления</td>
+</tr>
+<tr>
+<td><code>lessons</code></td>
+<td>Уроки</td>
+</tr>
+<tr>
+<td><code>grades</code></td>
+<td>Четвертные оценки</td>
+</tr>
+</tbody>
+</table>
+<p>Сериализаторы преобразуют записи в JSON и проверяют данные запроса. Для изменения оценки отправляется <code>PATCH /api/grades/1/</code> с телом <code>{"value": 5}</code>. Для замены учителя отправляется <code>PATCH /api/lessons/2/</code> с телом <code>{"actual_teacher": 4}</code>.</p>
+<p>В JSON имена полей связей указаны без суффикса <code>_id</code>. Это <code>school_class</code>, <code>quarter</code>, <code>teacher</code>, <code>student</code>, <code>subject</code>, <code>classroom</code>, <code>enrollment</code>, <code>teaching_assignment</code> и <code>actual_teacher</code>. В этих полях передаются числовые идентификаторы существующих записей. Для очистки необязательной связи передаётся <code>null</code>. Урок можно создать с телом <code>{"teaching_assignment": 1, "classroom": 1, "weekday": 1, "lesson_number": 1, "actual_teacher": null}</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">QuarterGradeSerializer</span><span class="p">(</span><span class="n">ValidatedModelSerializer</span><span class="p">):</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">QuarterGrade</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"enrollment"</span><span class="p">,</span> <span class="s2">"teaching_assignment"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">QuarterGradeViewSet</span><span class="p">(</span><span class="n">SchoolViewSet</span><span class="p">):</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">QuarterGrade</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span>
+        <span class="s2">"enrollment__school_class"</span><span class="p">,</span> <span class="s2">"enrollment__quarter"</span><span class="p">,</span>
+        <span class="s2">"teaching_assignment__school_class"</span><span class="p">,</span> <span class="s2">"teaching_assignment__quarter"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">QuarterGradeSerializer</span>
+</code></pre></div>
+<p>Перед сохранением <code>ValidatedModelSerializer</code> создаёт копию объекта для проверки и вызывает <code>full_clean()</code>. В <code>SchoolViewSet</code> изменения выполняются в транзакции. При ошибке модели формируется ответ DRF.</p>
+<p>Сервер возвращает HTTP 201 при создании, HTTP 200 при чтении и изменении, HTTP 204 при удалении. Если данные неверны, в расписании есть конфликт или запись защищена связью, возвращается HTTP 400. Если запись не найдена, возвращается HTTP 404. Для запроса без действующей авторизации возвращается HTTP 401.</p>
+<p>При удалении ученика удаляются его зачисления и оценки. При удалении учителя очищаются ссылки на него в классах, назначениях и заменах. Чтобы удалить запись справочника, на которую ссылаются занятия или оценки, сначала нужно изменить связанные записи. Если после удаления заменяющего учителя у закреплённого учителя окажутся два урока в одно время, сервер отклоняет удаление до исправления расписания.</p>
+<h3 id="get-">Вложенные GET-ответы</h3>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Связь</th>
+<th>Содержимое ответа</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/classes/&lt;id&gt;/students/?quarter=&lt;id&gt;</code></td>
+<td>1:M</td>
+<td>Класс, четверть и зачисления со вложенными сведениями об учениках</td>
+</tr>
+<tr>
+<td><code>/api/teachers/&lt;id&gt;/subjects/?quarter=&lt;id&gt;</code></td>
+<td>M:N</td>
+<td>Учитель, четверть, уникальные предметы и назначения со вложенными предметами и классами</td>
+</tr>
+</tbody>
+</table>
+<p>Если в ответе есть список связанных объектов, для вложенного сериализатора задаётся <code>many=True</code>. Связанные записи загружаются через <code>select_related()</code>. Если учитель ведёт предмет в нескольких классах, <code>distinct()</code> выводит этот предмет один раз.</p>
+<h3 id="_10">Аналитические запросы варианта</h3>
+<p>Если параметр <code>quarter</code> пропущен, сервер выбирает четверть по текущей дате в Москве. Если дата не входит ни в одну четверть, сервер предлагает указать её идентификатор. Параметр <code>school_class</code> задаёт идентификатор класса, <code>weekday</code> принимает значения от 1 до 7, а <code>lesson_number</code> - положительное целое число.</p>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Параметры</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/analytics/lesson/</code></td>
+<td><code>school_class</code>, <code>weekday</code>, <code>lesson_number</code>, необязательный <code>quarter</code></td>
+<td>Урок со вложенными предметом, классом, кабинетом, закреплённым и фактическим учителями</td>
+</tr>
+<tr>
+<td><code>/api/analytics/subject-teachers/</code></td>
+<td>Необязательный <code>quarter</code></td>
+<td>Число разных закреплённых учителей по каждому предмету</td>
+</tr>
+<tr>
+<td><code>/api/analytics/similar-teachers/</code></td>
+<td><code>school_class</code>, необязательный <code>quarter</code></td>
+<td>Другие учителя с тем же набором предметов, что у учителя информатики заданного класса</td>
+</tr>
+<tr>
+<td><code>/api/analytics/class-students/</code></td>
+<td>Необязательный <code>quarter</code></td>
+<td>Число мальчиков и девочек в каждом классе, в том числе нулевые значения</td>
+</tr>
+<tr>
+<td><code>/api/analytics/classrooms/</code></td>
+<td>Нет</td>
+<td>Количество кабинетов типов <code>basic</code>, <code>profile</code> и общее число</td>
+</tr>
+</tbody>
+</table>
+<p>В третьем запросе сервер находит учителя класса по названию предмета "Информатика". Затем сравнивает наборы предметов за четверть. Через <code>annotate()</code> считаются все предметы и предметы, совпавшие с исходным набором. В ответ попадают другие учителя с полностью совпадающим набором.</p>
+<p>В запросе по предметам <code>Count(..., distinct=True)</code> считает каждого учителя один раз. Число мальчиков и девочек рассчитывается через <code>Count</code> с условиями, а число кабинетов - через <code>aggregate()</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">subjects</span> <span class="o">=</span> <span class="n">Subject</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">teacher_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span>
+    <span class="s2">"teaching_assignments__teacher_id"</span><span class="p">,</span>
+    <span class="nb">filter</span><span class="o">=</span><span class="n">Q</span><span class="p">(</span><span class="n">teaching_assignments__quarter</span><span class="o">=</span><span class="n">quarter</span><span class="p">),</span>
+    <span class="n">distinct</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">))</span>
+</code></pre></div>
+<p>На учебных данных информатику в 7А ведёт Анна Иванова. Такой же набор предметов ведёт Павел Сидоров. Информатику и математику ведут по два учителя, русский язык - один. В 7А два мальчика и одна девочка. В 7Б один мальчик и две девочки. В 8А учеников нет. В базе два кабинета для базовых дисциплин и два для профильных.</p>
+<h3 id="_11">Ведомость успеваемости</h3>
+<p>Запрос <code>GET /api/classes/&lt;id&gt;/performance/?quarter=&lt;id&gt;</code> возвращает ведомость в JSON. Запрос <code>GET /api/classes/&lt;id&gt;/performance/pdf/?quarter=&lt;id&gt;</code> возвращает PDF для скачивания. Если параметр <code>quarter</code> пропущен, четверть определяется по тому же правилу, что и в аналитических запросах. В ведомости указаны класс, четверть, классный руководитель, число учеников, предметы, оценки и средние баллы.</p>
+<p>Средний балл по предмету считается по выставленным оценкам в его столбце, средний балл по классу - по всем выставленным оценкам ведомости. Если оценок нет, средний балл также отсутствует. Результаты округляются до сотых. В JSON пропуски обозначены как <code>null</code>, в PDF - дефисом.</p>
+<p>Для 7А выставлено девять оценок. Средний балл по математике - 4,00, по информатике - 4,67, по русскому языку - 3,67. Средний по классу равен <code>(5 + 5 + 4 + 4 + 5 + 4 + 3 + 4 + 3) / 9 = 4,11</code>.</p>
+<p>PDF формируется средствами ReportLab. В проект включены шрифт DejaVu с поддержкой кириллицы и его лицензия. Длинные названия переносятся внутри ячеек. На каждой новой странице повторяется заголовок таблицы. Если предметов больше шести, ведомость делится на части по шесть предметов.</p>
+<h3 id="_12">Проверки целостности</h3>
+<p>Проверки моделей находятся в <code>models.py</code>. Учебный год класса должен совпадать с учебным годом четверти. Оценку можно выставить только за предмет из назначения, которое соответствует классу и четверти зачисления ученика. Четверти не должны пересекаться, а уроки не должны создавать конфликтов в расписании.</p>
+<p>При смене закреплённого учителя заново проверяются его уроки. При изменении зачисления или назначения заново проверяются связанные оценки. Если проверка не проходит, сервер отклоняет изменение.</p>
+<p>Изменения выполняются в транзакции. Блокировка <code>pg_advisory_xact_lock()</code> позволяет изменять данные школы только одному запросу за раз. Поэтому два одновременных запроса не могут занять одно и то же место в расписании. Ограничения уникальности и <code>CHECK</code> из схемы создаются в PostgreSQL миграцией <code>0001_initial.py</code>.</p>
+<h3 id="djoser">Djoser</h3>
+<table>
+<thead>
+<tr>
+<th>Метод и адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /auth/users/</code></td>
+<td>Регистрация по <code>username</code>, <code>password</code>, <code>re_password</code></td>
+</tr>
+<tr>
+<td><code>POST /auth/token/login/</code></td>
+<td>Вход по <code>username</code> и <code>password</code>, получение <code>auth_token</code></td>
+</tr>
+<tr>
+<td><code>GET /auth/users/me/</code></td>
+<td>Информация о текущем пользователе</td>
+</tr>
+<tr>
+<td><code>PATCH /auth/users/me/</code></td>
+<td>Изменение доступных полей текущего пользователя</td>
+</tr>
+<tr>
+<td><code>POST /auth/token/logout/</code></td>
+<td>Выход и удаление токена</td>
+</tr>
+<tr>
+<td><code>POST /auth/users/set_password/</code></td>
+<td>Изменение пароля по <code>current_password</code> и <code>new_password</code>, с отзывом токена</td>
+</tr>
+</tbody>
+</table>
+<p>Регистрация, вход и работа с данными пользователя реализованы через Djoser. Django хранит пароли в виде хешей. Данные школы доступны после входа. При обращении к API по токену передаётся заголовок <code>Authorization: Token &lt;auth_token&gt;</code>. В браузере можно войти через форму DRF по адресу <code>/api-auth/login/</code>. Поле <code>Teacher.role</code> хранит должность сотрудника.</p>
+<p>Адреса Djoser подключены в <code>urls.py</code> через <code>include()</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">path</span><span class="p">(</span><span class="s2">"auth/"</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="s2">"djoser.urls"</span><span class="p">)),</span>
+<span class="n">path</span><span class="p">(</span><span class="s2">"auth/"</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="s2">"djoser.urls.authtoken"</span><span class="p">)),</span>
+</code></pre></div>
+<h2 id="macos">Запуск на macOS</h2>
+<h3 id="_13">Запуск подготовленных проектов</h3>
+<p>Для локального запуска подготовлены виртуальное окружение <code>.venv</code> и база <code>web_lab3_school</code>. Кластер PostgreSQL находится в <code>.postgres</code> и использует порт <strong>55433</strong>. Параметры подключения и случайный секретный ключ заданы в <code>school_api/.env</code>.</p>
+<ol>
+<li>В терминале VS Code (<strong>Terminal → New Terminal</strong>) выполняется переход в папку работы и активация окружения. В <code>PATH</code> добавляется путь к командам PostgreSQL.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/Library/PostgreSQL/18/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre></div>
+<ol>
+<li>Состояние PostgreSQL проверяется командой.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>status
+</code></pre></div>
+<p>Если сервер остановлен, он запускается командой.</p>
+<div class="highlight"><pre><span></span><code>pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres/server.log"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"-h 127.0.0.1 -k /tmp -p 55433"</span><span class="w"> </span>-w<span class="w"> </span>start
+</code></pre></div>
+<ol>
+<li>В папке <code>school_api</code> применяются миграции и запускается сервер.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>school_api
+python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">127</span>.0.0.1:8004
+</code></pre></div>
+<p>Учебные данные уже загружены. Команда <code>python manage.py seed_demo</code> восстанавливает учебные записи и выводит идентификаторы 7А и второй четверти. В подготовленной базе оба идентификатора равны 1.</p>
+<ol>
+<li>
+<p>Учётная запись создаётся через <a href="http://127.0.0.1:8004/auth/users/">форму Djoser</a>. В форме <code>POST</code> заполняются <code>username</code>, <code>password</code> и <code>re_password</code>. Логин и пароль выбирает пользователь. Ответ <code>201 Created</code> подтверждает регистрацию. До входа запрос списка пользователей возвращает HTTP 401. Форма регистрации доступна внизу страницы.</p>
+</li>
+<li>
+<p>Для входа используются созданные логин и пароль. <a href="http://127.0.0.1:8004/api-auth/login/">Форма входа DRF</a>.</p>
+</li>
+</ol>
+<p>После входа можно открыть <a href="http://127.0.0.1:8004/api/">главную страницу API</a>, <a href="http://127.0.0.1:8004/api/teachers/">список учителей</a>, <a href="http://127.0.0.1:8004/api/classes/1/students/?quarter=1">состав 7А</a>, <a href="http://127.0.0.1:8004/api/analytics/subject-teachers/?quarter=1">число учителей по предметам</a>, <a href="http://127.0.0.1:8004/api/classes/1/performance/?quarter=1">ведомость 7А в JSON</a> и <a href="http://127.0.0.1:8004/api/classes/1/performance/pdf/?quarter=1">ведомость 7А в PDF</a>.</p>
+<ol>
+<li>Для проверки входа по токену логин и пароль отправляются через <a href="http://127.0.0.1:8004/auth/token/login/">форму Djoser для получения токена</a>. Значение <code>auth_token</code> из ответа подставляется в команды в другом терминале.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nv">SCHOOL_TOKEN</span><span class="o">=</span><span class="s1">'вставить_полученный_токен'</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Token </span><span class="nv">$SCHOOL_TOKEN</span><span class="s2">"</span><span class="w"> </span>http://127.0.0.1:8004/auth/users/me/
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Token </span><span class="nv">$SCHOOL_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8004/api/analytics/lesson/?school_class=1&amp;quarter=1&amp;weekday=1&amp;lesson_number=2'</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Token </span><span class="nv">$SCHOOL_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8004/api/classes/1/performance/pdf/?quarter=1'</span><span class="w"> </span>--output<span class="w"> </span>~/Downloads/class-7A.pdf
+</code></pre></div>
+<ol>
+<li>Для входа в Django Admin в отдельном терминале создаётся суперпользователь.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="nb">cd</span><span class="w"> </span>school_api
+python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
+</code></pre></div>
+<p>Имя, email и пароль вводятся в терминале. При вводе пароля символы не отображаются. После создания пользователя можно войти в <a href="http://127.0.0.1:8004/admin/">панель администратора</a>.</p>
+<ol>
+<li>Основное приложение проверяется из папки <code>school_api</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3/school_api
+../.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>check
+../.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>--check<span class="w"> </span>--dry-run
+../.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>school<span class="w"> </span>--noinput
+</code></pre></div>
+<p>Тесты используют отдельную базу <code>test_web_lab3_school</code>. Роль PostgreSQL должна иметь право создавать тестовые базы. Роль подготовленного локального кластера это право имеет.</p>
+<ol>
+<li>Сервер Django останавливается сочетанием <strong>Control+C</strong>. После завершения работы с проектами PostgreSQL останавливается из папки <code>laboratory_work_3</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
+/Library/PostgreSQL/18/bin/pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>-m<span class="w"> </span>fast<span class="w"> </span>-w<span class="w"> </span>stop
+</code></pre></div>
+<h3 id="_14">Практические работы</h3>
+<p>Практика 3.1 использует отдельную базу <code>web_lab3_practice31</code> в том же кластере PostgreSQL. Перед запуском скрипта кластер должен работать. Если базы ещё нет, она создаётся командой <code>/Library/PostgreSQL/18/bin/createdb -h /tmp -p 55433 -U web_lab3 web_lab3_practice31</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="nb">export</span><span class="w"> </span><span class="nv">DB_NAME</span><span class="o">=</span>web_lab3_practice31<span class="w"> </span><span class="nv">DB_USER</span><span class="o">=</span>web_lab3<span class="w"> </span><span class="nv">DB_PASSWORD</span><span class="o">=</span><span class="s2">""</span><span class="w"> </span><span class="nv">DB_HOST</span><span class="o">=</span>/tmp<span class="w"> </span><span class="nv">DB_PORT</span><span class="o">=</span><span class="m">55433</span>
+python<span class="w"> </span>../laboratory_work_2/practice_django/manage.py<span class="w"> </span>migrate
+python<span class="w"> </span>../laboratory_work_2/practice_django/manage.py<span class="w"> </span>shell<span class="w"> </span>&lt;<span class="w"> </span>practice_3_1/queries.py
+<span class="nb">unset</span><span class="w"> </span>DB_NAME<span class="w"> </span>DB_USER<span class="w"> </span>DB_PASSWORD<span class="w"> </span>DB_HOST<span class="w"> </span>DB_PORT
+</code></pre></div>
+<p>Практика 3.2 запускается в отдельном терминале. После миграций загружается набор <code>demo</code> и запускается сервер.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="nb">cd</span><span class="w"> </span>practice_3_2
+python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+python<span class="w"> </span>manage.py<span class="w"> </span>loaddata<span class="w"> </span>demo
+python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">127</span>.0.0.1:8003
+</code></pre></div>
+<p>После запуска доступны <a href="http://127.0.0.1:8003/war/skills/">список умений</a>, <a href="http://127.0.0.1:8003/war/warriors/professions/">список воинов с профессиями</a> и <a href="http://127.0.0.1:8003/war/warriors/1/">карточка воина</a>. Повторная загрузка <code>demo</code> восстанавливает исходные учебные записи с их идентификаторами.</p>
+<h3 id="mkdocs">MkDocs</h3>
+<p>Сайт документации запускается из корня репозитория.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027
+.venv/bin/mkdocs<span class="w"> </span>serve<span class="w"> </span>-a<span class="w"> </span><span class="m">127</span>.0.0.1:8002
+</code></pre></div>
+<p>Сборка проверяется командой <code>.venv/bin/mkdocs build --strict --site-dir /tmp/web-lab3-site</code>. <a href="http://127.0.0.1:8002/lr3/report/">Отчёт в MkDocs</a>.</p>
+<h3 id="_15">Повторное развёртывание из исходного кода</h3>
+<ol>
+<li>Установить Python 3.13 и PostgreSQL. На текущем Mac PostgreSQL 18 находится в <code>/Library/PostgreSQL/18/bin</code>.</li>
+<li>В папке <code>laboratory_work_3</code> создать окружение и установить зависимости.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>python3.13<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--only-binary<span class="o">=</span>:all:<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+<ol>
+<li>Создать локальный кластер, если его ещё нет, и запустить сервер.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/Library/PostgreSQL/18/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+initdb<span class="w"> </span>-D<span class="w"> </span>.postgres<span class="w"> </span>-U<span class="w"> </span>web_lab3<span class="w"> </span>--auth-local<span class="o">=</span>trust<span class="w"> </span>--auth-host<span class="o">=</span>scram-sha-256<span class="w"> </span>--encoding<span class="o">=</span>UTF8<span class="w"> </span>--locale<span class="o">=</span>C
+pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres/server.log"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"-h 127.0.0.1 -k /tmp -p 55433"</span><span class="w"> </span>-w<span class="w"> </span>start
+psql<span class="w"> </span>-h<span class="w"> </span>/tmp<span class="w"> </span>-p<span class="w"> </span><span class="m">55433</span><span class="w"> </span>-U<span class="w"> </span>web_lab3<span class="w"> </span>-d<span class="w"> </span>postgres
+</code></pre></div>
+<p>В открывшемся SQL Shell задать пароль роли и создать базы.</p>
+<div class="highlight"><pre><span></span><code>\password web_lab3
+CREATE DATABASE web_lab3_school OWNER web_lab3;
+CREATE DATABASE web_lab3_practice31 OWNER web_lab3;
+\q
+</code></pre></div>
+<ol>
+<li>Скопировать <code>school_api/.env.example</code> в <code>school_api/.env</code>, указать пароль роли в <code>DB_PASSWORD</code>. Сгенерировать секретный ключ командой <code>python -c 'import secrets; print(secrets.token_urlsafe(48))'</code> и вставить результат в <code>DJANGO_SECRET_KEY</code>.</li>
+<li>Из <code>school_api</code> выполнить <code>python manage.py migrate</code>, <code>python manage.py seed_demo</code>, затем <code>python manage.py runserver 127.0.0.1:8004</code>. Зарегистрировать пользователя по шагам выше.</li>
+</ol>
+<h2 id="_16">Соответствие требованиям максимального балла</h2>
+<table>
+<thead>
+<tr>
+<th>Требование</th>
+<th>Реализация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Практика 3.1 с запросами ORM, <code>related_name</code> и M:N</td>
+<td><code>practice_3_1/queries.py</code>, создание данных и все задания на выборки и агрегацию</td>
+</tr>
+<tr>
+<td>Практика 3.2</td>
+<td><code>practice_3_2</code>, требуемые эндпоинты для умений и воинов</td>
+</tr>
+<tr>
+<td>Схема данных и замечания преподавателя</td>
+<td><code>schema.dbml</code>, <code>schema.png</code>, модель Django ORM и миграции</td>
+</tr>
+<tr>
+<td>Django, DRF и PostgreSQL</td>
+<td><code>school_api/config</code>, <code>school_api/school</code></td>
+</tr>
+<tr>
+<td>Регистрация, токены и текущий пользователь через Djoser</td>
+<td><code>/auth/users/</code>, <code>/auth/token/login/</code>, <code>/auth/token/logout/</code>, <code>/auth/users/me/</code></td>
+</tr>
+<tr>
+<td>CRUD по логике приложения</td>
+<td>Все десять ресурсов <code>/api/</code></td>
+</tr>
+<tr>
+<td>Вложенные GET 1:M и M:N</td>
+<td><code>/api/classes/&lt;id&gt;/students/</code>, <code>/api/teachers/&lt;id&gt;/subjects/</code></td>
+</tr>
+<tr>
+<td>Пять запросов варианта</td>
+<td><code>/api/analytics/</code></td>
+</tr>
+<tr>
+<td>Документ об успеваемости</td>
+<td><code>/api/classes/&lt;id&gt;/performance/pdf/</code></td>
+</tr>
+<tr>
+<td>Документация MkDocs и <code>.gitignore</code></td>
+<td>Этот отчёт, корневая навигация и <code>laboratory_work_3/.gitignore</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_17">Проверка результата</h2>
+<p>На PostgreSQL выполнены 13 автоматических тестов основного приложения. Все тесты завершились с результатом <code>OK</code>. Проверены следующие операции.</p>
+<ul>
+<li>Регистрация, вход, получение данных пользователя и отзыв токена через Djoser.</li>
+<li>Создание, просмотр, изменение и удаление записей всех десяти ресурсов.</li>
+<li>Вложенные ответы, пять аналитических запросов и ведомость успеваемости.</li>
+<li>Ограничения оценок и периодов, изменения и удаление связанных записей.</li>
+<li>Повторная загрузка учебных данных и одновременное составление расписания.</li>
+</ul>
+<p>После применения миграций 10 таблиц и 44 столбца сверены со схемой DBML. Проверены типы столбцов и допустимость <code>NULL</code>.</p>
+<p>На запущенном сервере проверены регистрация, вход, получение данных текущего пользователя, отзыв токена и пять аналитических запросов. PDF проверен для классов с полными оценками, с пропусками и без учеников. В Django Admin открыты формы всех десяти моделей. Отдельно проверена многостраничная ведомость с 40 учениками, 20 предметами и длинными названиями.</p>
+<p>Практика 3.1 запущена дважды на PostgreSQL. После повторного запуска в базе остались 7 владельцев, 6 автомобилей, 7 удостоверений и 14 записей о владении. Практика 3.2 проверена запросами к API на SQLite. Проверены вложенные ответы, методы <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code> и ошибки HTTP 400 и 404.</p>
+<p>Для проверки использовались Python 3.13.3, Django 5.2.18, DRF 3.18.3, Djoser 2.3.5 и ReportLab 4.4.9.</p>
+<h2 id="_18">Вывод</h2>
+<p>В ходе работы изучены запросы Django ORM и разработка REST API средствами Django REST Framework. В практических работах выполнены выборки и агрегация данных об автовладельцах и реализовано API для воинов. Для варианта "Завуч школы" описана модель данных в PostgreSQL, реализованы операции CRUD, вложенные ответы, пять запросов по варианту и формирование ведомости в PDF. Регистрация и вход настроены через Djoser. Отчёт оформлен средствами MkDocs.</p>
+<p>Работа защищается лично.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

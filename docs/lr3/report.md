@@ -48,25 +48,25 @@ laboratory_work_3/
 
 ### Фильтрация
 
-| Запрос | Django ORM | Результат |
-| --- | --- | --- |
-| Автомобили Toyota | `cars.filter(brand="Toyota")` | Camry и Corolla |
-| Владельцы с именем Олег | `owners.filter(first_name="Олег")` | Олег Орлов и Олег Смирнов |
+| Запрос                                                       | Django ORM                                                                                                                 | Результат                                                                                                  |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Автомобили Toyota                                        | `cars.filter(brand="Toyota")`                                                                                            | Camry и Corolla                                                                                                    |
+| Владельцы с именем Олег                        | `owners.filter(first_name="Олег")`                                                                                   | Олег Орлов и Олег Смирнов                                                                      |
 | Удостоверение случайного владельца | `owners.order_by("?").values_list("id", flat=True).first()`, затем `DriverLicense.objects.get(owner_id=owner_id)` | Например, для владельца с `id=6` получен объект `DriverLicense` № 3100000006 |
-| Владельцы красных машин | `owners.filter(cars__color="красный").distinct()` | Волкова, Кузнецов, Лебедев, Орлов, Смирнов |
-| Владение с 2010 года | `owners.filter(ownerships__start_date__year=2010).distinct()` | Смирнов и Соколова |
+| Владельцы красных машин                       | `owners.filter(cars__color="красный").distinct()`                                                                 | Волкова, Кузнецов, Лебедев, Орлов, Смирнов                                        |
+| Владение с 2010 года                                  | `owners.filter(ownerships__start_date__year=2010).distinct()`                                                            | Смирнов и Соколова                                                                                  |
 
 Связь `cars` даёт доступ к автомобилям владельца. По связи `ownerships` выполняется фильтрация по датам владения. Через `driver_licenses` запрашиваются сведения об удостоверениях.
 
 ### Агрегация и сортировка
 
-| Запрос | Метод | Результат |
-| --- | --- | --- |
-| Дата выдачи самого старого удостоверения | `aggregate(oldest=Min("issue_date"))` | 01.05.2008 |
-| Последняя дата начала владения автомобилем модели Camry | `filter(car__model_name="Camry").aggregate(latest=Max("start_date"))` | 01.01.2023 |
-| Число автомобилей каждого владельца | `annotate(car_count=Count("cars", distinct=True))` | Смирнов - 3, Волкова - 2, Орлов - 1, Белова - 2, Кузнецов - 2, Соколова - 1, Лебедев - 3 |
-| Число автомобилей каждой марки | `values("brand").annotate(car_count=Count("id")).order_by("brand")` | Hyundai - 1, Kia - 2, Lada - 1, Toyota - 2 |
-| Владельцы по дате выдачи удостоверения | `annotate(first_issue=Min("driver_licenses__issue_date")).order_by("first_issue", "pk").distinct()` | Смирнов, Соколова, Волкова, Орлов, Кузнецов, Белова, Лебедев |
+| Запрос                                                                                        | Метод                                                                                            | Результат                                                                                                                       |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Дата выдачи самого старого удостоверения                        | `aggregate(oldest=Min("issue_date"))`                                                               | 01.05.2008                                                                                                                               |
+| Последняя дата начала владения автомобилем модели Camry | `filter(car__model_name="Camry").aggregate(latest=Max("start_date"))`                               | 01.01.2023                                                                                                                               |
+| Число автомобилей каждого владельца                                 | `annotate(car_count=Count("cars", distinct=True))`                                                  | Смирнов - 3, Волкова - 2, Орлов - 1, Белова - 2, Кузнецов - 2, Соколова - 1, Лебедев - 3 |
+| Число автомобилей каждой марки                                           | `values("brand").annotate(car_count=Count("id")).order_by("brand")`                                 | Hyundai - 1, Kia - 2, Lada - 1, Toyota - 2                                                                                               |
+| Владельцы по дате выдачи удостоверения                            | `annotate(first_issue=Min("driver_licenses__issue_date")).order_by("first_issue", "pk").distinct()` | Смирнов, Соколова, Волкова, Орлов, Кузнецов, Белова, Лебедев                             |
 
 ## Практическая работа 3.2. API на Django REST Framework
 
@@ -78,15 +78,15 @@ laboratory_work_3/
 
 ### Адреса API
 
-| Метод | Эндпоинт | Ответ |
-| --- | --- | --- |
-| `GET` | `/war/skills/` | Список умений (`200`) |
-| `POST` | `/war/skills/` | Создание умения по полю `title` (`201`) |
-| `GET` | `/war/warriors/professions/` | Список воинов с полными сведениями о профессиях (`200`) |
-| `GET` | `/war/warriors/skills/` | Список воинов с умениями и уровнем владения каждым (`200`) |
-| `GET` | `/war/warriors/<id>/` | Воин с профессией и умениями (`200`) |
-| `PUT`, `PATCH` | `/war/warriors/<id>/` | Обновлённая запись воина (`200`) |
-| `DELETE` | `/war/warriors/<id>/` | Удаление воина (`204`) |
+| Метод         | Эндпоинт               | Ответ                                                                                              |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `GET`            | `/war/skills/`               | Список умений (`200`)                                                                     |
+| `POST`           | `/war/skills/`               | Создание умения по полю `title` (`201`)                                         |
+| `GET`            | `/war/warriors/professions/` | Список воинов с полными сведениями о профессиях (`200`)      |
+| `GET`            | `/war/warriors/skills/`      | Список воинов с умениями и уровнем владения каждым (`200`) |
+| `GET`            | `/war/warriors/<id>/`        | Воин с профессией и умениями (`200`)                                          |
+| `PUT`, `PATCH` | `/war/warriors/<id>/`        | Обновлённая запись воина (`200`)                                                |
+| `DELETE`         | `/war/warriors/<id>/`        | Удаление воина (`204`)                                                                   |
 
 Для просмотра и добавления умений используется `APIView`. Списки воинов обрабатывает `ListAPIView`, запросы к записи отдельного воина - `RetrieveUpdateDestroyAPIView`. Профессии загружаются вместе с воинами через `select_related()`. Через `prefetch_related()` одним дополнительным запросом загружаются записи `SkillOfWarrior` и связанные умения. Сериализатор выводит эти данные вместе с воином в одном HTTP-ответе.
 
@@ -116,18 +116,18 @@ laboratory_work_3/
 
 В приложении описаны десять моделей.
 
-| Модель | Таблица PostgreSQL | Поля |
-| --- | --- | --- |
-| `Classroom` | `classroom` | `id`, `number`, `kind` |
-| `Teacher` | `teacher` | `id`, `last_name`, `first_name`, `patronymic`, `qualification`, `role`, `assigned_classroom_id` |
-| `Subject` | `subject` | `id`, `name` |
-| `SchoolClass` | `school_class` | `id`, `label`, `academic_year`, `class_teacher_id` |
-| `Quarter` | `quarter` | `id`, `academic_year`, `number`, `starts_on`, `ends_on` |
-| `Student` | `student` | `id`, `last_name`, `first_name`, `sex` |
-| `TeachingAssignment` | `teaching_assignment` | `id`, `school_class_id`, `subject_id`, `quarter_id`, `teacher_id` |
-| `Enrollment` | `enrollment` | `id`, `student_id`, `school_class_id`, `quarter_id` |
-| `Lesson` | `lesson` | `id`, `teaching_assignment_id`, `classroom_id`, `actual_teacher_id`, `weekday`, `lesson_number` |
-| `QuarterGrade` | `quarter_grade` | `id`, `enrollment_id`, `teaching_assignment_id`, `value` |
+| Модель           | Таблица PostgreSQL | Поля                                                                                                      |
+| ---------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Classroom`          | `classroom`             | `id`, `number`, `kind`                                                                                  |
+| `Teacher`            | `teacher`               | `id`, `last_name`, `first_name`, `patronymic`, `qualification`, `role`, `assigned_classroom_id` |
+| `Subject`            | `subject`               | `id`, `name`                                                                                              |
+| `SchoolClass`        | `school_class`          | `id`, `label`, `academic_year`, `class_teacher_id`                                                    |
+| `Quarter`            | `quarter`               | `id`, `academic_year`, `number`, `starts_on`, `ends_on`                                             |
+| `Student`            | `student`               | `id`, `last_name`, `first_name`, `sex`                                                                |
+| `TeachingAssignment` | `teaching_assignment`   | `id`, `school_class_id`, `subject_id`, `quarter_id`, `teacher_id`                                   |
+| `Enrollment`         | `enrollment`            | `id`, `student_id`, `school_class_id`, `quarter_id`                                                   |
+| `Lesson`             | `lesson`                | `id`, `teaching_assignment_id`, `classroom_id`, `actual_teacher_id`, `weekday`, `lesson_number`   |
+| `QuarterGrade`       | `quarter_grade`         | `id`, `enrollment_id`, `teaching_assignment_id`, `value`                                              |
 
 ![Схема базы данных завуча школы](images/schema.png)
 
@@ -165,29 +165,29 @@ DATABASES = {"default": {
 
 Для десяти ресурсов через `ModelViewSet` реализованы создание, просмотр, изменение и удаление записей. Адреса приведены относительно `/api/`.
 
-| Метод | Адрес относительно `/api/` | Действие |
-| --- | --- | --- |
-| `GET` | `<ресурс>/` | Список объектов |
-| `POST` | `<ресурс>/` | Создание объекта |
-| `GET` | `<ресурс>/<id>/` | Объект по id |
-| `PUT` | `<ресурс>/<id>/` | Обновление с передачей обязательных полей |
-| `PATCH` | `<ресурс>/<id>/` | Частичное изменение |
-| `DELETE` | `<ресурс>/<id>/` | Удаление |
+| Метод | Адрес относительно `/api/` | Действие                                                               |
+| ---------- | --------------------------------------------- | ------------------------------------------------------------------------------ |
+| `GET`    | `<ресурс>/`                           | Список объектов                                                  |
+| `POST`   | `<ресурс>/`                           | Создание объекта                                                |
+| `GET`    | `<ресурс>/<id>/`                      | Объект по id                                                           |
+| `PUT`    | `<ресурс>/<id>/`                      | Обновление с передачей обязательных полей |
+| `PATCH`  | `<ресурс>/<id>/`                      | Частичное изменение                                          |
+| `DELETE` | `<ресурс>/<id>/`                      | Удаление                                                               |
 
 Вместо `<ресурс>` подставляется адрес из таблицы.
 
-| Адрес | Содержимое |
-| --- | --- |
-| `classrooms` | Кабинеты |
-| `teachers` | Учителя |
-| `subjects` | Предметы |
-| `classes` | Учебные классы |
-| `quarters` | Четверти |
-| `students` | Ученики |
+| Адрес               | Содержимое                  |
+| ------------------------ | ------------------------------------- |
+| `classrooms`           | Кабинеты                      |
+| `teachers`             | Учителя                        |
+| `subjects`             | Предметы                      |
+| `classes`              | Учебные классы           |
+| `quarters`             | Четверти                      |
+| `students`             | Ученики                        |
 | `teaching-assignments` | Назначения учителей |
-| `enrollments` | Зачисления |
-| `lessons` | Уроки |
-| `grades` | Четвертные оценки |
+| `enrollments`          | Зачисления                  |
+| `lessons`              | Уроки                            |
+| `grades`               | Четвертные оценки     |
 
 Сериализаторы преобразуют записи в JSON и проверяют данные запроса. Для изменения оценки отправляется `PATCH /api/grades/1/` с телом `{"value": 5}`. Для замены учителя отправляется `PATCH /api/lessons/2/` с телом `{"actual_teacher": 4}`.
 
@@ -215,10 +215,10 @@ class QuarterGradeViewSet(SchoolViewSet):
 
 ### Вложенные GET-ответы
 
-| Адрес | Связь | Содержимое ответа |
-| --- | --- | --- |
-| `/api/classes/<id>/students/?quarter=<id>` | 1:M | Класс, четверть и зачисления со вложенными сведениями об учениках |
-| `/api/teachers/<id>/subjects/?quarter=<id>` | M:N | Учитель, четверть, уникальные предметы и назначения со вложенными предметами и классами |
+| Адрес                                    | Связь | Содержимое ответа                                                                                                                                  |
+| --------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/api/classes/<id>/students/?quarter=<id>`  | 1:M        | Класс, четверть и зачисления со вложенными сведениями об учениках                                          |
+| `/api/teachers/<id>/subjects/?quarter=<id>` | M:N        | Учитель, четверть, уникальные предметы и назначения со вложенными предметами и классами |
 
 Если в ответе есть список связанных объектов, для вложенного сериализатора задаётся `many=True`. Связанные записи загружаются через `select_related()`. Если учитель ведёт предмет в нескольких классах, `distinct()` выводит этот предмет один раз.
 
@@ -226,13 +226,13 @@ class QuarterGradeViewSet(SchoolViewSet):
 
 Если параметр `quarter` пропущен, сервер выбирает четверть по текущей дате в Москве. Если дата не входит ни в одну четверть, сервер предлагает указать её идентификатор. Параметр `school_class` задаёт идентификатор класса, `weekday` принимает значения от 1 до 7, а `lesson_number` - положительное целое число.
 
-| Адрес | Параметры | Результат |
-| --- | --- | --- |
-| `/api/analytics/lesson/` | `school_class`, `weekday`, `lesson_number`, необязательный `quarter` | Урок со вложенными предметом, классом, кабинетом, закреплённым и фактическим учителями |
-| `/api/analytics/subject-teachers/` | Необязательный `quarter` | Число разных закреплённых учителей по каждому предмету |
-| `/api/analytics/similar-teachers/` | `school_class`, необязательный `quarter` | Другие учителя с тем же набором предметов, что у учителя информатики заданного класса |
-| `/api/analytics/class-students/` | Необязательный `quarter` | Число мальчиков и девочек в каждом классе, в том числе нулевые значения |
-| `/api/analytics/classrooms/` | Нет | Количество кабинетов типов `basic`, `profile` и общее число |
+| Адрес                           | Параметры                                                                         | Результат                                                                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/api/analytics/lesson/`           | `school_class`, `weekday`, `lesson_number`, необязательный `quarter` | Урок со вложенными предметом, классом, кабинетом, закреплённым и фактическим учителями |
+| `/api/analytics/subject-teachers/` | Необязательный `quarter`                                                   | Число разных закреплённых учителей по каждому предмету                                                           |
+| `/api/analytics/similar-teachers/` | `school_class`, необязательный `quarter`                                 | Другие учителя с тем же набором предметов, что у учителя информатики заданного класса    |
+| `/api/analytics/class-students/`   | Необязательный `quarter`                                                   | Число мальчиков и девочек в каждом классе, в том числе нулевые значения                               |
+| `/api/analytics/classrooms/`       | Нет                                                                                     | Количество кабинетов типов `basic`, `profile` и общее число                                                               |
 
 В третьем запросе сервер находит учителя класса по названию предмета "Информатика". Затем сравнивает наборы предметов за четверть. Через `annotate()` считаются все предметы и предметы, совпавшие с исходным набором. В ответ попадают другие учителя с полностью совпадающим набором.
 
@@ -268,13 +268,13 @@ PDF формируется средствами ReportLab. В проект вк�
 
 ### Djoser
 
-| Метод и адрес | Назначение |
-| --- | --- |
-| `POST /auth/users/` | Регистрация по `username`, `password`, `re_password` |
-| `POST /auth/token/login/` | Вход по `username` и `password`, получение `auth_token` |
-| `GET /auth/users/me/` | Информация о текущем пользователе |
-| `PATCH /auth/users/me/` | Изменение доступных полей текущего пользователя |
-| `POST /auth/token/logout/` | Выход и удаление токена |
+| Метод и адрес           | Назначение                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `POST /auth/users/`              | Регистрация по `username`, `password`, `re_password`                                       |
+| `POST /auth/token/login/`        | Вход по `username` и `password`, получение `auth_token`                                 |
+| `GET /auth/users/me/`            | Информация о текущем пользователе                                               |
+| `PATCH /auth/users/me/`          | Изменение доступных полей текущего пользователя                    |
+| `POST /auth/token/logout/`       | Выход и удаление токена                                                                   |
 | `POST /auth/users/set_password/` | Изменение пароля по `current_password` и `new_password`, с отзывом токена |
 
 Регистрация, вход и работа с данными пользователя реализованы через Djoser. Django хранит пароли в виде хешей. Данные школы доступны после входа. При обращении к API по токену передаётся заголовок `Authorization: Token <auth_token>`. В браузере можно войти через форму DRF по адресу `/api-auth/login/`. Поле `Teacher.role` хранит должность сотрудника.
@@ -299,7 +299,6 @@ path("auth/", include("djoser.urls.authtoken")),
    source .venv/bin/activate
    export PATH="/Library/PostgreSQL/18/bin:$PATH"
    ```
-
 2. Состояние PostgreSQL проверяется командой.
 
    ```bash
@@ -311,7 +310,6 @@ path("auth/", include("djoser.urls.authtoken")),
    ```bash
    pg_ctl -D "$PWD/.postgres" -l "$PWD/.postgres/server.log" -o "-h 127.0.0.1 -k /tmp -p 55433" -w start
    ```
-
 3. В папке `school_api` применяются миграции и запускается сервер.
 
    ```bash
@@ -321,13 +319,10 @@ path("auth/", include("djoser.urls.authtoken")),
    ```
 
    Учебные данные уже загружены. Команда `python manage.py seed_demo` восстанавливает учебные записи и выводит идентификаторы 7А и второй четверти. В подготовленной базе оба идентификатора равны 1.
-
 4. Учётная запись создаётся через [форму Djoser](http://127.0.0.1:8004/auth/users/). В форме `POST` заполняются `username`, `password` и `re_password`. Логин и пароль выбирает пользователь. Ответ `201 Created` подтверждает регистрацию. До входа запрос списка пользователей возвращает HTTP 401. Форма регистрации доступна внизу страницы.
-
 5. Для входа используются созданные логин и пароль. [Форма входа DRF](http://127.0.0.1:8004/api-auth/login/).
 
    После входа можно открыть [главную страницу API](http://127.0.0.1:8004/api/), [список учителей](http://127.0.0.1:8004/api/teachers/), [состав 7А](http://127.0.0.1:8004/api/classes/1/students/?quarter=1), [число учителей по предметам](http://127.0.0.1:8004/api/analytics/subject-teachers/?quarter=1), [ведомость 7А в JSON](http://127.0.0.1:8004/api/classes/1/performance/?quarter=1) и [ведомость 7А в PDF](http://127.0.0.1:8004/api/classes/1/performance/pdf/?quarter=1).
-
 6. Для проверки входа по токену логин и пароль отправляются через [форму Djoser для получения токена](http://127.0.0.1:8004/auth/token/login/). Значение `auth_token` из ответа подставляется в команды в другом терминале.
 
    ```bash
@@ -336,7 +331,6 @@ path("auth/", include("djoser.urls.authtoken")),
    curl -H "Authorization: Token $SCHOOL_TOKEN" 'http://127.0.0.1:8004/api/analytics/lesson/?school_class=1&quarter=1&weekday=1&lesson_number=2'
    curl -H "Authorization: Token $SCHOOL_TOKEN" 'http://127.0.0.1:8004/api/classes/1/performance/pdf/?quarter=1' --output ~/Downloads/class-7A.pdf
    ```
-
 7. Для входа в Django Admin в отдельном терминале создаётся суперпользователь.
 
    ```bash
@@ -347,7 +341,6 @@ path("auth/", include("djoser.urls.authtoken")),
    ```
 
    Имя, email и пароль вводятся в терминале. При вводе пароля символы не отображаются. После создания пользователя можно войти в [панель администратора](http://127.0.0.1:8004/admin/).
-
 8. Основное приложение проверяется из папки `school_api`.
 
    ```bash
@@ -358,7 +351,6 @@ path("auth/", include("djoser.urls.authtoken")),
    ```
 
    Тесты используют отдельную базу `test_web_lab3_school`. Роль PostgreSQL должна иметь право создавать тестовые базы. Роль подготовленного локального кластера это право имеет.
-
 9. Сервер Django останавливается сочетанием **Control+C**. После завершения работы с проектами PostgreSQL останавливается из папки `laboratory_work_3`.
 
    ```bash
@@ -413,7 +405,6 @@ cd /Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027
    source .venv/bin/activate
    python -m pip install --only-binary=:all: -r requirements.txt
    ```
-
 3. Создать локальный кластер, если его ещё нет, и запустить сервер.
 
    ```bash
@@ -431,24 +422,23 @@ cd /Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027
    CREATE DATABASE web_lab3_practice31 OWNER web_lab3;
    \q
    ```
-
 4. Скопировать `school_api/.env.example` в `school_api/.env`, указать пароль роли в `DB_PASSWORD`. Сгенерировать секретный ключ командой `python -c 'import secrets; print(secrets.token_urlsafe(48))'` и вставить результат в `DJANGO_SECRET_KEY`.
 5. Из `school_api` выполнить `python manage.py migrate`, `python manage.py seed_demo`, затем `python manage.py runserver 127.0.0.1:8004`. Зарегистрировать пользователя по шагам выше.
 
 ## Соответствие требованиям максимального балла
 
-| Требование | Реализация |
-| --- | --- |
-| Практика 3.1 с запросами ORM, `related_name` и M:N | `practice_3_1/queries.py`, создание данных и все задания на выборки и агрегацию |
-| Практика 3.2 | `practice_3_2`, требуемые эндпоинты для умений и воинов |
-| Схема данных и замечания преподавателя | `schema.dbml`, `schema.png`, модель Django ORM и миграции |
-| Django, DRF и PostgreSQL | `school_api/config`, `school_api/school` |
-| Регистрация, токены и текущий пользователь через Djoser | `/auth/users/`, `/auth/token/login/`, `/auth/token/logout/`, `/auth/users/me/` |
-| CRUD по логике приложения | Все десять ресурсов `/api/` |
-| Вложенные GET 1:M и M:N | `/api/classes/<id>/students/`, `/api/teachers/<id>/subjects/` |
-| Пять запросов варианта | `/api/analytics/` |
-| Документ об успеваемости | `/api/classes/<id>/performance/pdf/` |
-| Документация MkDocs и `.gitignore` | Этот отчёт, корневая навигация и `laboratory_work_3/.gitignore` |
+| Требование                                                                              | Реализация                                                                                                          |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Практика 3.1 с запросами ORM, `related_name` и M:N                           | `practice_3_1/queries.py`, создание данных и все задания на выборки и агрегацию |
+| Практика 3.2                                                                              | `practice_3_2`, требуемые эндпоинты для умений и воинов                                   |
+| Схема данных и замечания преподавателя                          | `schema.dbml`, `schema.png`, модель Django ORM и миграции                                                  |
+| Django, DRF и PostgreSQL                                                                         | `school_api/config`, `school_api/school`                                                                                  |
+| Регистрация, токены и текущий пользователь через Djoser | `/auth/users/`, `/auth/token/login/`, `/auth/token/logout/`, `/auth/users/me/`                                        |
+| CRUD по логике приложения                                                       | Все десять ресурсов `/api/`                                                                                |
+| Вложенные GET 1:M и M:N                                                                 | `/api/classes/<id>/students/`, `/api/teachers/<id>/subjects/`                                                             |
+| Пять запросов варианта                                                        | `/api/analytics/`                                                                                                           |
+| Документ об успеваемости                                                    | `/api/classes/<id>/performance/pdf/`                                                                                        |
+| Документация MkDocs и `.gitignore`                                                 | Этот отчёт, корневая навигация и `laboratory_work_3/.gitignore`                                  |
 
 ## Проверка результата
 
@@ -471,5 +461,3 @@ cd /Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027
 ## Вывод
 
 В ходе работы изучены запросы Django ORM и разработка REST API средствами Django REST Framework. В практических работах выполнены выборки и агрегация данных об автовладельцах и реализовано API для воинов. Для варианта "Завуч школы" описана модель данных в PostgreSQL, реализованы операции CRUD, вложенные ответы, пять запросов по варианту и формирование ведомости в PDF. Регистрация и вход настроены через Djoser. Отчёт оформлен средствами MkDocs.
-
-Работа защищается лично.

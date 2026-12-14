@@ -89,5 +89,6 @@ USE_I18N = True
 USE_TZ = True
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+LOGIN_REDIRECT_URL = "api-root"
 SESSION_COOKIE_NAME = "school_sessionid"
 CSRF_COOKIE_NAME = "school_csrftoken"

@@ -98,6 +98,44 @@ class SchoolAPITests(APITestCase):
         self.assertEqual(len(response.data["assignments"]), 3)
         self.assertIn("name", response.data["assignments"][0]["subject"])
 
+    def test_student_grades_include_only_the_selected_student(self):
+        student = Student.objects.get(last_name="Орлов", first_name="Иван")
+        previous_quarter = Quarter.objects.create(
+            academic_year=2026, number=1, starts_on=date(2026, 9, 1), ends_on=date(2026, 10, 25),
+        )
+        enrollment = Enrollment.objects.create(student=student, school_class=self.group, quarter=previous_quarter)
+        assignment = TeachingAssignment.objects.create(
+            school_class=self.group, quarter=previous_quarter,
+            subject=Subject.objects.get(name="Математика"), teacher=self.teacher,
+        )
+        QuarterGrade.objects.create(enrollment=enrollment, teaching_assignment=assignment, value=3)
+
+        url = f"/api/students/{student.pk}/grades/"
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["student"]["id"], student.pk)
+        self.assertEqual([
+            (grade["quarter"]["id"], grade["subject"]["name"], grade["value"]) for grade in response.data["grades"]
+        ], [
+            (self.quarter.pk, "Информатика", 5), (self.quarter.pk, "Математика", 5),
+            (self.quarter.pk, "Русский язык", 4), (previous_quarter.pk, "Математика", 3),
+        ])
+
+        response = self.client.get(url, {"quarter": previous_quarter.pk})
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(len(response.data["grades"]), 1)
+        self.assertEqual(response.data["grades"][0]["quarter"]["id"], previous_quarter.pk)
+
+    def test_student_grades_empty_and_invalid_requests(self):
+        student = Student.objects.create(last_name="Новый", first_name="Ученик", sex="m")
+        url = f"/api/students/{student.pk}/grades/"
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["grades"], [])
+        self.assertEqual(self.client.get(url, {"quarter": "abc"}).status_code, 400)
+        self.assertEqual(self.client.get("/api/students/0/grades/").status_code, 404)
+        self.assertEqual(APIClient().get(url).status_code, 401)
+
     def test_five_analytics_queries(self):
         params = {"quarter": self.quarter.pk, "school_class": self.group.pk, "weekday": 1, "lesson_number": 2}
         response = self.client.get("/api/analytics/lesson/", params)

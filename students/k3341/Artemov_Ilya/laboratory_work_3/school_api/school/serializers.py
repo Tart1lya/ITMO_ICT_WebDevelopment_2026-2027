@@ -86,6 +86,15 @@ class QuarterGradeSerializer(ValidatedModelSerializer):
         fields = ("id", "enrollment", "teaching_assignment", "value")
 
 
+class StudentGradeReadSerializer(serializers.ModelSerializer):
+    subject = SubjectSerializer(source="teaching_assignment.subject", read_only=True)
+    quarter = QuarterSerializer(source="enrollment.quarter", read_only=True)
+
+    class Meta:
+        model = QuarterGrade
+        fields = ("id", "subject", "quarter", "value")
+
+
 class EnrollmentReadSerializer(serializers.ModelSerializer):
     student = StudentSerializer(read_only=True)
 

@@ -15,7 +15,7 @@ from .reports import build_performance, render_performance_pdf
 from .serializers import (
     AssignmentReadSerializer, ClassroomSerializer, EnrollmentReadSerializer, EnrollmentSerializer,
     LessonSerializer, QuarterGradeSerializer, QuarterQuerySerializer, QuarterSerializer,
-    SchoolClassSerializer, StudentSerializer, SubjectSerializer, TeacherSerializer,
+    SchoolClassSerializer, StudentGradeReadSerializer, StudentSerializer, SubjectSerializer, TeacherSerializer,
     TeachingAssignmentSerializer,
 )
 
@@ -123,6 +123,22 @@ class QuarterViewSet(SchoolViewSet):
 class StudentViewSet(SchoolViewSet):
     queryset = Student.objects.all()
     serializer_class = StudentSerializer
+
+    @action(detail=True, methods=["get"])
+    def grades(self, request, pk=None):
+        student = self.get_object()
+        quarter = parse_query(QuarterQuerySerializer, request).get("quarter")
+        grades = QuarterGrade.objects.filter(enrollment__student=student)
+        if quarter is not None:
+            grades = grades.filter(enrollment__quarter=quarter)
+        grades = grades.select_related("enrollment__quarter", "teaching_assignment__subject").order_by(
+            "-enrollment__quarter__academic_year", "-enrollment__quarter__number",
+            "teaching_assignment__subject__name", "id",
+        )
+        return Response({
+            "student": StudentSerializer(student).data,
+            "grades": StudentGradeReadSerializer(grades, many=True).data,
+        })
 
 
 class TeachingAssignmentViewSet(SchoolViewSet):

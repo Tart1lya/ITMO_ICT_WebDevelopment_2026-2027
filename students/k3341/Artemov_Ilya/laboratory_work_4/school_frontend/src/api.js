@@ -48,7 +48,11 @@ const authLabels = {
 }
 
 export function errorText(error, labels = {}) {
+  if (error.status === 404) return 'Запись не найдена. Обновите страницу и повторите выбор.'
+  if (error.status === 401 && !error.fields) return 'Войдите в систему ещё раз.'
+  if (error.status >= 500) return 'Сервер не смог обработать запрос. Повторите попытку позже.'
   if (!error.fields) return error.message
+  if (Array.isArray(error.fields)) return error.fields.join('\n')
   return Object.entries(error.fields).map(([field, messages]) => {
     const label = labels[field] ?? authLabels[field]
     const message = (Array.isArray(messages) ? messages : [messages]).join(' ')

@@ -1,9 +1,11 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { errorText, request } from '../api'
-import { loadCollections, optionsFor, personName, schoolYear } from '../resources'
+import { loadCollections, optionsFor, personLabel, personName, schoolYear } from '../resources'
 
 const collections = ref(null)
+const initialGroup = useRoute().query.group
 const group = ref(null)
 const quarter = ref(null)
 const data = ref(null)
@@ -34,6 +36,11 @@ async function load() {
   loadError.value = ''
   try {
     collections.value = await loadCollections(['classes', 'quarters'])
+    if (initialGroup) {
+      group.value = collections.value.classes.find(row => String(row.id) === initialGroup)?.id
+      if (group.value) await show()
+      else errorMessage.value = 'Класс не найден.'
+    }
   } catch (error) {
     loadError.value = errorText(error)
   } finally {
@@ -93,7 +100,7 @@ async function download() {
     <v-btn @click="load">Повторить запрос</v-btn>
   </template>
   <template v-else-if="collections">
-    <v-card rounded="lg" elevation="0" class="surface mb-5">
+    <v-card rounded="sm" elevation="0" class="surface mb-5">
       <v-card-text class="pa-5">
         <form @submit.prevent="show">
           <div class="field-grid">
@@ -116,7 +123,7 @@ async function download() {
       </v-card-text>
     </v-card>
 
-    <v-card v-if="data" rounded="lg" elevation="0" class="surface">
+    <v-card v-if="data" rounded="sm" elevation="0" class="surface">
       <v-card-text class="pa-5">
         <h2 class="mb-4">{{ data.school_class.label }} · {{ schoolYear(data.quarter.academic_year) }},
           четверть {{ data.quarter.number }}</h2>
@@ -137,7 +144,7 @@ async function download() {
           </thead>
           <tbody>
             <tr v-for="student in data.students" :key="student.id">
-              <th scope="row">{{ personName(student) }}</th>
+              <th scope="row">{{ personLabel(student) }}</th>
               <td v-for="subject in data.subjects" :key="subject.id">{{ student.grades[subject.id] ?? '—' }}</td>
             </tr>
           </tbody>

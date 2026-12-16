@@ -49,8 +49,8 @@ async function submit() {
 </script>
 
 <template>
-  <v-card class="surface auth-card" rounded="xl" elevation="0">
-    <v-card-text class="pa-6 pa-sm-8">
+  <div class="auth-layout">
+    <section class="auth-card">
       <h1>{{ registration ? 'Регистрация' : 'Вход' }}</h1>
       <v-alert v-if="status" type="success" class="mt-4" role="status">{{ status }}</v-alert>
       <form @submit.prevent="submit">
@@ -68,6 +68,6 @@ async function submit() {
         :to="{ name: registration ? 'login' : 'register', query: { next: route.query.next } }">
         {{ registration ? 'У меня есть учётная запись' : 'Зарегистрироваться' }}
       </v-btn>
-    </v-card-text>
-  </v-card>
+    </section>
+  </div>
 </template>

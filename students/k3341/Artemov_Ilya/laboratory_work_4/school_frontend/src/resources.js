@@ -30,7 +30,7 @@ export const resources = {
       text('role', 'Должность', 100, true),
       relation('assigned_classroom', 'Закреплённый кабинет', 'classrooms', true),
     ],
-    label: personName,
+    label: personLabel,
   },
   students: {
     title: 'Ученики',
@@ -39,7 +39,7 @@ export const resources = {
       text('first_name', 'Имя', 100),
       choices('sex', 'Пол', [['m', 'Мальчик'], ['f', 'Девочка']]),
     ],
-    label: personName,
+    label: personLabel,
   },
   classes: {
     title: 'Классы',
@@ -124,6 +124,10 @@ export function personName(person) {
   return person ? [person.last_name, person.first_name, person.patronymic].filter(Boolean).join(' ') : '—'
 }
 
+export function personLabel(person) {
+  return person ? `${personName(person)} №${person.id}` : '—'
+}
+
 export function schoolYear(year) {
   return `${year}/${year + 1}`
 }
@@ -154,5 +158,17 @@ export function relatedCollections(key) {
       if (field.resource) keys.add(field.resource)
     }
   }
+  const dependencies = {
+    teachers: ['teaching-assignments', 'subjects'],
+    students: ['enrollments', 'classes', 'quarters'],
+    enrollments: ['grades'],
+    'teaching-assignments': ['lessons', 'grades'],
+  }
+  for (const extra of dependencies[key] ?? []) keys.add(extra)
   return [...keys]
+}
+
+export function assignmentsFor(enrollment, assignments) {
+  return assignments.filter(row =>
+    row.school_class === enrollment.school_class && row.quarter === enrollment.quarter)
 }

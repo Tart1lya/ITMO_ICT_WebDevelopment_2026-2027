@@ -70,7 +70,7 @@ async function save(kind) {
   <template v-else-if="profile">
     <p class="mb-5">Вы вошли как <strong>{{ profile.username }}</strong></p>
     <div class="profile-grid">
-      <v-card class="surface" rounded="lg" elevation="0">
+      <v-card class="surface" rounded="sm" elevation="0">
         <v-card-text class="pa-5">
           <h2 class="mb-4">Электронная почта</h2>
           <form @submit.prevent="save('email')">
@@ -85,7 +85,7 @@ async function save(kind) {
           </form>
         </v-card-text>
       </v-card>
-      <v-card class="surface" rounded="lg" elevation="0">
+      <v-card class="surface" rounded="sm" elevation="0">
         <v-card-text class="pa-5">
           <h2 class="mb-4">Смена логина</h2>
           <form @submit.prevent="save('login')">
@@ -102,7 +102,7 @@ async function save(kind) {
           </form>
         </v-card-text>
       </v-card>
-      <v-card class="surface" rounded="lg" elevation="0">
+      <v-card class="surface" rounded="sm" elevation="0">
         <v-card-text class="pa-5">
           <h2 class="mb-4">Смена пароля</h2>
           <form @submit.prevent="save('password')">

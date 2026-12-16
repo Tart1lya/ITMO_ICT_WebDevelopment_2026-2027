@@ -17,6 +17,13 @@ class ValidatedModel(models.Model):
     class Meta:
         abstract = True
 
+    def changed_links(self, *fields):
+        if self._state.adding:
+            return False
+        return type(self).objects.filter(pk=self.pk).exclude(
+            **{name: getattr(self, name) for name in fields}
+        ).exists()
+
     @transaction.atomic
     def save(self, *args, **kwargs):
         lock_school_data()
@@ -75,12 +82,20 @@ class Teacher(ValidatedModel):
         return " ".join(filter(None, [self.last_name, self.first_name, self.patronymic]))
 
     def validate_deletion(self):
-        lessons = self.replacement_lessons.exclude(
-            teaching_assignment__teacher_id=self.pk,
-        ).exclude(teaching_assignment__teacher__isnull=True).select_related("teaching_assignment")
-        for lesson in lessons:
+        uncovered = Lesson.objects.filter(
+            Q(teaching_assignment__teacher=self, actual_teacher=None)
+            | Q(actual_teacher=self, teaching_assignment__teacher=None)
+            | Q(actual_teacher=self, teaching_assignment__teacher=self)
+        )
+        if uncovered.exists():
+            raise ValidationError("После удаления учителя останутся уроки без преподавателя. "
+                                  "Сначала назначьте другого учителя или замену.")
+        for lesson in self.replacement_lessons.select_related("teaching_assignment"):
             lesson.actual_teacher = None
-            lesson.clean()
+            try:
+                lesson.clean()
+            except ValidationError as error:
+                raise ValidationError("Нельзя снять замену. " + " ".join(error.messages)) from error
 
     @transaction.atomic
     def delete(self, *args, **kwargs):
@@ -97,6 +112,16 @@ class Subject(ValidatedModel):
         ordering = ["name", "id"]
         verbose_name = "предмет"
         verbose_name_plural = "предметы"
+
+    @classmethod
+    def matching_ids(cls, name):
+        # Python handles Cyrillic even with PostgreSQL's C locale.
+        key = name.strip().casefold()
+        return [pk for pk, title in cls.objects.values_list("pk", "name") if title.strip().casefold() == key]
+
+    def clean(self):
+        if self.name and any(pk != self.pk for pk in self.matching_ids(self.name)):
+            raise ValidationError({"name": "Предмет с таким названием уже существует."})
 
     def __str__(self):
         return self.name
@@ -151,6 +176,15 @@ class Quarter(ValidatedModel):
         if self.starts_on and self.ends_on:
             if self.starts_on > self.ends_on:
                 raise ValidationError({"ends_on": "Окончание четверти не может быть раньше начала."})
+            if self.academic_year and self.number:
+                for day in (self.starts_on, self.ends_on):
+                    year_start = day.year if day.month >= 9 else day.year - 1
+                    if year_start != self.academic_year:
+                        raise ValidationError("Даты четверти должны входить в учебный год с 1 сентября по 31 августа.")
+                others = Quarter.objects.exclude(pk=self.pk).filter(academic_year=self.academic_year)
+                if others.filter(Q(number__lt=self.number, starts_on__gt=self.ends_on) |
+                                 Q(number__gt=self.number, ends_on__lt=self.starts_on)).exists():
+                    raise ValidationError("Даты четвертей должны соответствовать порядку их номеров.")
             if Quarter.objects.exclude(pk=self.pk).filter(
                 starts_on__lte=self.ends_on, ends_on__gte=self.starts_on,
             ).exists():
@@ -206,10 +240,10 @@ class TeachingAssignment(ValidatedModel):
         if self.school_class_id and self.quarter_id:
             if self.school_class.academic_year != self.quarter.academic_year:
                 raise ValidationError({"quarter": "Учебные годы класса и четверти должны совпадать."})
-            if self.pk and self.grades.exclude(
-                enrollment__school_class_id=self.school_class_id, enrollment__quarter_id=self.quarter_id,
-            ).exists():
-                raise ValidationError("Изменение класса или четверти нарушит соответствие выставленных оценок.")
+            if self.changed_links("school_class_id", "quarter_id", "subject_id") and (
+                self.grades.exists() or self.lessons.exists()
+            ):
+                raise ValidationError("У назначения с уроками или оценками можно изменить только учителя.")
         if self.pk:
             for lesson in self.lessons.all():
                 lesson.teaching_assignment = self
@@ -237,11 +271,8 @@ class Enrollment(ValidatedModel):
         if self.school_class_id and self.quarter_id:
             if self.school_class.academic_year != self.quarter.academic_year:
                 raise ValidationError({"quarter": "Учебные годы класса и четверти должны совпадать."})
-            if self.pk and self.grades.exclude(
-                teaching_assignment__school_class_id=self.school_class_id,
-                teaching_assignment__quarter_id=self.quarter_id,
-            ).exists():
-                raise ValidationError("Изменение класса или четверти нарушит соответствие выставленных оценок.")
+            if self.changed_links("school_class_id", "quarter_id", "student_id") and self.grades.exists():
+                raise ValidationError("Нельзя менять зачисление, по которому уже выставлены оценки.")
 
     def __str__(self):
         return f"{self.student}, {self.school_class.label}, четверть {self.quarter.number}"
@@ -311,6 +342,8 @@ class QuarterGrade(ValidatedModel):
         ]
 
     def clean(self):
+        if self.changed_links("enrollment_id", "teaching_assignment_id"):
+            raise ValidationError("У выставленной оценки можно изменить только балл.")
         if self.enrollment_id and self.teaching_assignment_id:
             if (
                 self.enrollment.school_class_id != self.teaching_assignment.school_class_id

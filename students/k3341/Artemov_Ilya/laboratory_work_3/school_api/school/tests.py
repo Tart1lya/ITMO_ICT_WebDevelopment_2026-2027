@@ -263,11 +263,79 @@ class SchoolAPITests(APITestCase):
         self.assertFalse(Enrollment.objects.filter(student_id=pupil.pk).exists())
         self.assertEqual(QuarterGrade.objects.count(), 13)
         before = QuarterGrade.objects.count()
-        self.assertEqual(self.client.delete(f"/api/teachers/{self.teacher.pk}/").status_code, 204)
+        url = f"/api/teachers/{self.teacher.pk}/"
+        self.assertEqual(self.client.delete(url).status_code, 400)
+        for lesson in Lesson.objects.filter(teaching_assignment__teacher=self.teacher, actual_teacher=None):
+            lesson.actual_teacher = self.substitute
+            lesson.save()
+        self.assertEqual(self.client.delete(url).status_code, 204)
         self.group.refresh_from_db()
         self.assertIsNone(self.group.class_teacher_id)
         self.assertIsNone(self.assignment(self.group, "Математика").teacher_id)
         self.assertEqual(QuarterGrade.objects.count(), before)
+
+    def test_fixed_grade_and_enrollment_links(self):
+        grade = QuarterGrade.objects.filter(enrollment__school_class=self.group).first()
+        new_student = Student.objects.create(first_name="Иван", last_name="Орлов", sex="m")
+        enrollment = Enrollment.objects.create(student=new_student, school_class=self.group, quarter=self.quarter)
+        url = f"/api/grades/{grade.pk}/"
+        self.assertEqual(self.client.patch(url, {"enrollment": enrollment.pk}).status_code, 400)
+        assignment = TeachingAssignment.objects.create(school_class=self.group, quarter=self.quarter,
+                                                        subject=Subject.objects.create(name="Физика"))
+        self.assertEqual(self.client.patch(url, {"teaching_assignment": assignment.pk}).status_code, 400)
+        self.assertEqual(self.client.patch(url, {"value": 2}).status_code, 200)
+        enrollment.delete()
+        url = f"/api/enrollments/{grade.enrollment_id}/"
+        self.assertEqual(self.client.patch(url, {"student": new_student.pk}).status_code, 400)
+        self.assertNotEqual(Enrollment.objects.get(pk=grade.enrollment_id).student_id, new_student.pk)
+
+    def test_assignment_with_lessons_or_grades(self):
+        subject = Subject.objects.create(name="Физика")
+        graded = self.assignment(self.group, "Математика")
+        graded.lessons.all().delete()
+        for row in [graded, self.assignment(self.empty_group, "Математика")]:
+            url = f"/api/teaching-assignments/{row.pk}/"
+            self.assertEqual(self.client.patch(url, {"subject": subject.pk}).status_code, 400)
+            self.assertEqual(self.client.patch(url, {"teacher": self.similar.pk}).status_code, 200)
+
+    def test_cannot_remove_only_substitute(self):
+        info = self.assignment(self.group, "Информатика")
+        info.teacher = None
+        info.save()
+        self.assertEqual(self.client.delete(f"/api/teachers/{self.substitute.pk}/").status_code, 400)
+
+    def test_chronological_quarters(self):
+        for number, start, end in [(4, "2032-01-01", "2032-02-01"), (3, "2026-09-01", "2026-10-25"),
+                                   (1, "2027-01-01", "2027-02-01"), (4, "2027-08-31", "2027-09-01")]:
+            response = self.client.post("/api/quarters/", dict(academic_year=2026, number=number,
+                                        starts_on=start, ends_on=end))
+            self.assertEqual(response.status_code, 400, response.data)
+        self.assertEqual(self.client.post("/api/quarters/", dict(academic_year=2026, number=3,
+                         starts_on="2027-01-10", ends_on="2027-03-20")).status_code, 201)
+
+    def test_cyrillic_subject_case(self):
+        info = Subject.objects.get(name="Информатика")
+        self.assertEqual(self.client.post("/api/subjects/", {"name": "ИНФОРМАТИКА"}).status_code, 400)
+        self.assertEqual(self.client.patch(f"/api/subjects/{info.pk}/", {"name": "информатика"}).status_code, 200)
+        url = "/api/analytics/similar-teachers/"
+        params = {"school_class": self.group.pk, "quarter": self.quarter.pk}
+        self.assertEqual(self.client.get(url, params).status_code, 200)
+        self.assertEqual(self.client.patch(f"/api/subjects/{info.pk}/", {"name": "ИКТ"}).status_code, 200)
+        self.assertContains(self.client.get(url, params), "Информатика", status_code=400)
+
+    def test_duplicate_messages(self):
+        for resource, message in [
+            ("enrollments", "уже зачислен"),
+            ("grades", "уже выставлена"),
+            ("teaching-assignments", "уже назначен"),
+            ("quarters", "уже есть"),
+            ("classes", "уже существует"),
+        ]:
+            with self.subTest(resource=resource):
+                path = f"/api/{resource}/"
+                row = self.client.get(path).data[0]
+                response = self.client.post(path, row, format="json")
+                self.assertContains(response, message, status_code=400)
 
     def test_demo_can_be_run_twice(self):
         models = (Classroom, Teacher, Subject, SchoolClass, Quarter, Student,

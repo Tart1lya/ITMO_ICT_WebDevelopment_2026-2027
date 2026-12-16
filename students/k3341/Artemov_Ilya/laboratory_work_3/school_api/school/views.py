@@ -41,7 +41,14 @@ class SchoolViewSet(viewsets.ModelViewSet):
             detail = error.message_dict if hasattr(error, "message_dict") else error.messages
             error = serializers.ValidationError(detail)
         elif isinstance(error, ProtectedError):
-            error = serializers.ValidationError({"detail": "На запись ссылаются другие объекты. Сначала измените или удалите эти связи."})
+            reasons = {
+                Classroom: "Кабинет используется в расписании. Сначала перенесите уроки.",
+                Subject: "Предмет используется в назначениях. Сначала измените связанные записи.",
+                SchoolClass: "У класса есть зачисления или назначения.",
+                Quarter: "За четверть есть зачисления или назначения.",
+                TeachingAssignment: "С назначением связаны уроки или оценки.",
+            }
+            error = serializers.ValidationError({"detail": reasons.get(self.queryset.model, "Есть связанные записи.")})
         elif isinstance(error, IntegrityError):
             error = serializers.ValidationError({"detail": "Нарушено ограничение целостности базы данных."})
         return super().handle_exception(error)

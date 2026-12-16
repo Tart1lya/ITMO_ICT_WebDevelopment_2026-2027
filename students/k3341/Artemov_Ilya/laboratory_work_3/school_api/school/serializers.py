@@ -10,6 +10,20 @@ from .models import (
 
 
 class ValidatedModelSerializer(serializers.ModelSerializer):
+    def get_unique_together_validators(self):
+        messages = {
+            Enrollment: "Ученик уже зачислен в класс в этой четверти.",
+            TeachingAssignment: "Этот предмет уже назначен классу в выбранной четверти.",
+            QuarterGrade: "Оценка по этому предмету уже выставлена. Измените существующую оценку.",
+            Quarter: "Такая четверть в этом учебном году уже есть.",
+            SchoolClass: "Класс с таким обозначением уже существует в этом учебном году.",
+        }
+        validators = super().get_unique_together_validators()
+        for validator in validators:
+            if self.Meta.model in messages:
+                validator.message = messages[self.Meta.model]
+        return validators
+
     def validate(self, attrs):
         candidate = copy(self.instance) if self.instance else self.Meta.model()
         candidate._state = copy(candidate._state)

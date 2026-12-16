@@ -48,9 +48,12 @@ class SimilarTeachersView(APIView):
         params = parse_query(ClassQuarterQuerySerializer, request)
         quarter = resolve_quarter(params)
         validate_class_quarter(params["school_class"], quarter)
+        subject_ids = Subject.matching_ids("Информатика")
+        if not subject_ids:
+            raise ValidationError({"subject": 'В справочнике нет предмета "Информатика".'})
         assignment = get_object_or_404(
             TeachingAssignment.objects.select_related("teacher"),
-            school_class=params["school_class"], quarter=quarter, subject__name="Информатика",
+            school_class=params["school_class"], quarter=quarter, subject_id__in=subject_ids,
         )
         if assignment.teacher is None:
             raise ValidationError({"teacher": "Учитель информатики для класса не назначен."})

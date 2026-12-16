@@ -16,7 +16,7 @@ def resolve_quarter(params):
     today = timezone.localdate()
     quarter = Quarter.objects.filter(starts_on__lte=today, ends_on__gte=today).first()
     if quarter is None:
-        raise ValidationError({"quarter": "На текущую дату четверть не найдена. Передайте её id явно."})
+        raise ValidationError({"quarter": "На текущую дату четверть не найдена. Выберите четверть вручную."})
     return quarter
 
 

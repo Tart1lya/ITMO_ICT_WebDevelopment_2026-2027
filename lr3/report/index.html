@@ -1645,7 +1645,8 @@
 </code></pre></div>
 <p>Перед сохранением <code>ValidatedModelSerializer</code> создаёт копию объекта для проверки и вызывает <code>full_clean()</code>. В <code>SchoolViewSet</code> изменения выполняются в транзакции. При ошибке модели формируется ответ DRF.</p>
 <p>Сервер возвращает HTTP 201 при создании, HTTP 200 при чтении и изменении, HTTP 204 при удалении. Если данные неверны, в расписании есть конфликт или запись защищена связью, возвращается HTTP 400. Если запись не найдена, возвращается HTTP 404. Для запроса без действующей авторизации возвращается HTTP 401.</p>
-<p>При удалении ученика удаляются его зачисления и оценки. При удалении учителя очищаются ссылки на него в классах, назначениях и заменах. Чтобы удалить запись справочника, на которую ссылаются занятия или оценки, сначала нужно изменить связанные записи. Если после удаления заменяющего учителя у закреплённого учителя окажутся два урока в одно время, сервер отклоняет удаление до исправления расписания.</p>
+<p>При удалении ученика удаляются его зачисления и оценки. При удалении одного зачисления удаляются только оценки, связанные с ним. Удалить назначение, на которое ссылаются уроки или оценки, нельзя.</p>
+<p>Перед удалением учителя проверяется расписание. Если урок останется без преподавателя или у закреплённого учителя после отмены замены окажутся два урока в одно время, сервер вернёт HTTP 400. В этом случае нужно сначала изменить назначение или указать другую замену. При успешном удалении учителя ссылки на него в классах, назначениях и заменах очищаются.</p>
 <h3 id="get-">Вложенные GET-ответы</h3>
 <table>
 <thead>
@@ -1666,9 +1667,15 @@
 <td>M:N</td>
 <td>Учитель, четверть, уникальные предметы и назначения со вложенными предметами и классами</td>
 </tr>
+<tr>
+<td><code>/api/students/&lt;id&gt;/grades/</code></td>
+<td>1:M</td>
+<td>Ученик и его оценки с названиями предметов и сведениями о четвертях</td>
+</tr>
 </tbody>
 </table>
 <p>Если в ответе есть список связанных объектов, для вложенного сериализатора задаётся <code>many=True</code>. Связанные записи загружаются через <code>select_related()</code>. Если учитель ведёт предмет в нескольких классах, <code>distinct()</code> выводит этот предмет один раз.</p>
+<p>Для просмотра оценок ученика нужно взять его <code>id</code> из <code>/api/students/</code> и открыть <code>/api/students/&lt;id&gt;/grades/</code>. Без параметра <code>quarter</code> возвращаются оценки за все четверти. Для одной четверти можно передать её <code>id</code>, например <code>/api/students/1/grades/?quarter=1</code>. Если у ученика нет оценок, <code>grades</code> содержит пустой список.</p>
 <h3 id="_10">Аналитические запросы варианта</h3>
 <p>Если параметр <code>quarter</code> пропущен, сервер выбирает четверть по текущей дате в Москве. Если дата не входит ни в одну четверть, сервер предлагает указать её идентификатор. Параметр <code>school_class</code> задаёт идентификатор класса, <code>weekday</code> принимает значения от 1 до 7, а <code>lesson_number</code> - положительное целое число.</p>
 <table>
@@ -1707,7 +1714,7 @@
 </tr>
 </tbody>
 </table>
-<p>В третьем запросе сервер находит учителя класса по названию предмета "Информатика". Затем сравнивает наборы предметов за четверть. Через <code>annotate()</code> считаются все предметы и предметы, совпавшие с исходным набором. В ответ попадают другие учителя с полностью совпадающим набором.</p>
+<p>В третьем запросе сервер находит учителя класса по названию предмета "Информатика" без учёта регистра. Для сравнения названий используется <code>casefold()</code>. Добавить второй предмет с тем же названием в другом регистре нельзя. Если предмета нет в справочнике, сервер сообщает об этом. При наличии назначения с учителем запрос сравнивает наборы предметов за четверть. Через <code>annotate()</code> считаются все предметы и предметы, совпавшие с исходным набором. В ответ попадают другие учителя с полностью совпадающим набором.</p>
 <p>В запросе по предметам <code>Count(..., distinct=True)</code> считает каждого учителя один раз. Число мальчиков и девочек рассчитывается через <code>Count</code> с условиями, а число кабинетов - через <code>aggregate()</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">subjects</span> <span class="o">=</span> <span class="n">Subject</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">teacher_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span>
     <span class="s2">"teaching_assignments__teacher_id"</span><span class="p">,</span>
@@ -1722,8 +1729,38 @@
 <p>Для 7А выставлено девять оценок. Средний балл по математике - 4,00, по информатике - 4,67, по русскому языку - 3,67. Средний по классу равен <code>(5 + 5 + 4 + 4 + 5 + 4 + 3 + 4 + 3) / 9 = 4,11</code>.</p>
 <p>PDF формируется средствами ReportLab. В проект включены шрифт DejaVu с поддержкой кириллицы и его лицензия. Длинные названия переносятся внутри ячеек. На каждой новой странице повторяется заголовок таблицы. Если предметов больше шести, ведомость делится на части по шесть предметов.</p>
 <h3 id="_12">Проверки целостности</h3>
-<p>Проверки моделей находятся в <code>models.py</code>. Учебный год класса должен совпадать с учебным годом четверти. Оценку можно выставить только за предмет из назначения, которое соответствует классу и четверти зачисления ученика. Четверти не должны пересекаться, а уроки не должны создавать конфликтов в расписании.</p>
-<p>При смене закреплённого учителя заново проверяются его уроки. При изменении зачисления или назначения заново проверяются связанные оценки. Если проверка не проходит, сервер отклоняет изменение.</p>
+<p>В <code>models.py</code> перед сохранением выполняется проверка <code>full_clean()</code>. Для проверки изменений метод <code>changed_links()</code> сравнивает идентификаторы связанных объектов со значениями в базе.</p>
+<table>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Четверть</td>
+<td>Даты входят в учебный год с 1 сентября по 31 августа. Четверти не пересекаются и идут в порядке номеров</td>
+</tr>
+<tr>
+<td>Зачисление</td>
+<td>Учебные годы класса и четверти совпадают. Если есть оценки, нельзя изменить ученика, класс или четверть</td>
+</tr>
+<tr>
+<td>Назначение</td>
+<td>Учебные годы класса и четверти совпадают. Если есть уроки или оценки, можно заменить только учителя. При замене повторно проверяется расписание</td>
+</tr>
+<tr>
+<td>Урок</td>
+<td>Требуется закреплённый учитель или замена. В одной четверти на один день недели и номер урока нельзя дважды занять класс, кабинет или фактического преподавателя</td>
+</tr>
+<tr>
+<td>Оценка</td>
+<td>Класс и четверть зачисления совпадают с классом и четвертью назначения. Для одной пары зачисления и назначения допускается одна оценка от 2 до 5. Исправить можно только балл</td>
+</tr>
+</tbody>
+</table>
+<p>Например, при попытке изменить предмет в назначении с выставленными оценками сервер возвращает HTTP 400. Предмет в расписании и ведомости остаётся прежним. При повторном зачислении ученика в той же четверти сериализатор сообщает, что ученик уже зачислен.</p>
 <p>Изменения выполняются в транзакции. Блокировка <code>pg_advisory_xact_lock()</code> позволяет изменять данные школы только одному запросу за раз. Поэтому два одновременных запроса не могут занять одно и то же место в расписании. Ограничения уникальности и <code>CHECK</code> из схемы создаются в PostgreSQL миграцией <code>0001_initial.py</code>.</p>
 <h3 id="djoser">Djoser</h3>
 <table>
@@ -1755,12 +1792,16 @@
 <td>Выход и удаление токена</td>
 </tr>
 <tr>
+<td><code>POST /auth/users/set_username/</code></td>
+<td>Изменение логина по <code>current_password</code> и <code>new_username</code></td>
+</tr>
+<tr>
 <td><code>POST /auth/users/set_password/</code></td>
 <td>Изменение пароля по <code>current_password</code> и <code>new_password</code>, с отзывом токена</td>
 </tr>
 </tbody>
 </table>
-<p>Регистрация, вход и работа с данными пользователя реализованы через Djoser. Django хранит пароли в виде хешей. Данные школы доступны после входа. При обращении к API по токену передаётся заголовок <code>Authorization: Token &lt;auth_token&gt;</code>. В браузере можно войти через форму DRF по адресу <code>/api-auth/login/</code>. Поле <code>Teacher.role</code> хранит должность сотрудника.</p>
+<p>Регистрация, вход и работа с данными пользователя реализованы через Djoser. Django хранит пароли в виде хешей. Данные школы доступны после входа. При обращении к API по токену передаётся заголовок <code>Authorization: Token &lt;auth_token&gt;</code>. В браузере можно войти через форму DRF по адресу <code>/api-auth/login/</code>. После входа без параметра <code>next</code> открывается корневая страница <code>/api/</code>. Поле <code>Teacher.role</code> хранит должность сотрудника.</p>
 <p>Адреса Djoser подключены в <code>urls.py</code> через <code>include()</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">path</span><span class="p">(</span><span class="s2">"auth/"</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="s2">"djoser.urls"</span><span class="p">)),</span>
 <span class="n">path</span><span class="p">(</span><span class="s2">"auth/"</span><span class="p">,</span> <span class="n">include</span><span class="p">(</span><span class="s2">"djoser.urls.authtoken"</span><span class="p">)),</span>
@@ -1771,64 +1812,46 @@
 <ol>
 <li>В терминале VS Code (<strong>Terminal → New Terminal</strong>) выполняется переход в папку работы и активация окружения. В <code>PATH</code> добавляется путь к командам PostgreSQL.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
+<p><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 <span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/Library/PostgreSQL/18/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 </code></pre></div>
-<ol>
-<li>Состояние PostgreSQL проверяется командой.</li>
-</ol>
+2. Состояние PostgreSQL проверяется командой.</p>
 <div class="highlight"><pre><span></span><code>pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>status
 </code></pre></div>
 <p>Если сервер остановлен, он запускается командой.</p>
-<div class="highlight"><pre><span></span><code>pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres/server.log"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"-h 127.0.0.1 -k /tmp -p 55433"</span><span class="w"> </span>-w<span class="w"> </span>start
+<p><div class="highlight"><pre><span></span><code>pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres/server.log"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"-h 127.0.0.1 -k /tmp -p 55433"</span><span class="w"> </span>-w<span class="w"> </span>start
 </code></pre></div>
-<ol>
-<li>В папке <code>school_api</code> применяются миграции и запускается сервер.</li>
-</ol>
+3. В папке <code>school_api</code> применяются миграции и запускается сервер.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>school_api
 python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">127</span>.0.0.1:8004
 </code></pre></div>
-<p>Учебные данные уже загружены. Команда <code>python manage.py seed_demo</code> восстанавливает учебные записи и выводит идентификаторы 7А и второй четверти. В подготовленной базе оба идентификатора равны 1.</p>
-<ol>
-<li>
-<p>Учётная запись создаётся через <a href="http://127.0.0.1:8004/auth/users/">форму Djoser</a>. В форме <code>POST</code> заполняются <code>username</code>, <code>password</code> и <code>re_password</code>. Логин и пароль выбирает пользователь. Ответ <code>201 Created</code> подтверждает регистрацию. До входа запрос списка пользователей возвращает HTTP 401. Форма регистрации доступна внизу страницы.</p>
-</li>
-<li>
-<p>Для входа используются созданные логин и пароль. <a href="http://127.0.0.1:8004/api-auth/login/">Форма входа DRF</a>.</p>
-</li>
-</ol>
-<p>После входа можно открыть <a href="http://127.0.0.1:8004/api/">главную страницу API</a>, <a href="http://127.0.0.1:8004/api/teachers/">список учителей</a>, <a href="http://127.0.0.1:8004/api/classes/1/students/?quarter=1">состав 7А</a>, <a href="http://127.0.0.1:8004/api/analytics/subject-teachers/?quarter=1">число учителей по предметам</a>, <a href="http://127.0.0.1:8004/api/classes/1/performance/?quarter=1">ведомость 7А в JSON</a> и <a href="http://127.0.0.1:8004/api/classes/1/performance/pdf/?quarter=1">ведомость 7А в PDF</a>.</p>
-<ol>
-<li>Для проверки входа по токену логин и пароль отправляются через <a href="http://127.0.0.1:8004/auth/token/login/">форму Djoser для получения токена</a>. Значение <code>auth_token</code> из ответа подставляется в команды в другом терминале.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="nv">SCHOOL_TOKEN</span><span class="o">=</span><span class="s1">'вставить_полученный_токен'</span>
+<p>Учебные данные уже загружены. Команда <code>python manage.py seed_demo</code> восстанавливает учебные записи и выводит идентификаторы 7А и второй четверти. В подготовленной базе оба идентификатора равны 1.
+4. Учётная запись создаётся через <a href="http://127.0.0.1:8004/auth/users/">форму Djoser</a>. В форме <code>POST</code> заполняются <code>username</code>, <code>password</code> и <code>re_password</code>. Логин и пароль выбирает пользователь. Ответ <code>201 Created</code> подтверждает регистрацию. До входа запрос списка пользователей возвращает HTTP 401. Форма регистрации доступна внизу страницы.
+5. Для входа используются созданные логин и пароль. <a href="http://127.0.0.1:8004/api-auth/login/">Форма входа DRF</a>.</p>
+<p>После входа можно открыть <a href="http://127.0.0.1:8004/api/">главную страницу API</a>, <a href="http://127.0.0.1:8004/api/teachers/">список учителей</a>, <a href="http://127.0.0.1:8004/api/classes/1/students/?quarter=1">состав 7А</a>, <a href="http://127.0.0.1:8004/api/analytics/subject-teachers/?quarter=1">число учителей по предметам</a>, <a href="http://127.0.0.1:8004/api/classes/1/performance/?quarter=1">ведомость 7А в JSON</a> и <a href="http://127.0.0.1:8004/api/classes/1/performance/pdf/?quarter=1">ведомость 7А в PDF</a>.
+6. Для проверки входа по токену логин и пароль отправляются через <a href="http://127.0.0.1:8004/auth/token/login/">форму Djoser для получения токена</a>. Значение <code>auth_token</code> из ответа подставляется в команды в другом терминале.</p>
+<p><div class="highlight"><pre><span></span><code><span class="nv">SCHOOL_TOKEN</span><span class="o">=</span><span class="s1">'вставить_полученный_токен'</span>
 curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Token </span><span class="nv">$SCHOOL_TOKEN</span><span class="s2">"</span><span class="w"> </span>http://127.0.0.1:8004/auth/users/me/
 curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Token </span><span class="nv">$SCHOOL_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8004/api/analytics/lesson/?school_class=1&amp;quarter=1&amp;weekday=1&amp;lesson_number=2'</span>
 curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Token </span><span class="nv">$SCHOOL_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8004/api/classes/1/performance/pdf/?quarter=1'</span><span class="w"> </span>--output<span class="w"> </span>~/Downloads/class-7A.pdf
 </code></pre></div>
-<ol>
-<li>Для входа в Django Admin в отдельном терминале создаётся суперпользователь.</li>
-</ol>
+7. Для входа в Django Admin в отдельном терминале создаётся суперпользователь.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 <span class="nb">cd</span><span class="w"> </span>school_api
 python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
 </code></pre></div>
-<p>Имя, email и пароль вводятся в терминале. При вводе пароля символы не отображаются. После создания пользователя можно войти в <a href="http://127.0.0.1:8004/admin/">панель администратора</a>.</p>
-<ol>
-<li>Основное приложение проверяется из папки <code>school_api</code>.</li>
-</ol>
+<p>Имя, email и пароль вводятся в терминале. При вводе пароля символы не отображаются. После создания пользователя можно войти в <a href="http://127.0.0.1:8004/admin/">панель администратора</a>.
+8. Основное приложение проверяется из папки <code>school_api</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3/school_api
 ../.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>check
 ../.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>makemigrations<span class="w"> </span>--check<span class="w"> </span>--dry-run
 ../.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span>school<span class="w"> </span>--noinput
 </code></pre></div>
-<p>Тесты используют отдельную базу <code>test_web_lab3_school</code>. Роль PostgreSQL должна иметь право создавать тестовые базы. Роль подготовленного локального кластера это право имеет.</p>
-<ol>
-<li>Сервер Django останавливается сочетанием <strong>Control+C</strong>. После завершения работы с проектами PostgreSQL останавливается из папки <code>laboratory_work_3</code>.</li>
-</ol>
+<p>Тесты используют отдельную базу <code>test_web_lab3_school</code>. Роль PostgreSQL должна иметь право создавать тестовые базы. Роль подготовленного локального кластера это право имеет.
+9. Сервер Django останавливается сочетанием <strong>Control+C</strong>. После завершения работы с проектами PostgreSQL останавливается из папки <code>laboratory_work_3</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/Users/goodkid/ITMO_ICT_WebDevelopment_2026-2027/students/k3341/Artemov_Ilya/laboratory_work_3
 /Library/PostgreSQL/18/bin/pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>-m<span class="w"> </span>fast<span class="w"> </span>-w<span class="w"> </span>stop
 </code></pre></div>
@@ -1861,28 +1884,24 @@ python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span cl
 <li>Установить Python 3.13 и PostgreSQL. На текущем Mac PostgreSQL 18 находится в <code>/Library/PostgreSQL/18/bin</code>.</li>
 <li>В папке <code>laboratory_work_3</code> создать окружение и установить зависимости.</li>
 </ol>
-<div class="highlight"><pre><span></span><code>python3.13<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<p><div class="highlight"><pre><span></span><code>python3.13<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--only-binary<span class="o">=</span>:all:<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 </code></pre></div>
-<ol>
-<li>Создать локальный кластер, если его ещё нет, и запустить сервер.</li>
-</ol>
+3. Создать локальный кластер, если его ещё нет, и запустить сервер.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/Library/PostgreSQL/18/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 initdb<span class="w"> </span>-D<span class="w"> </span>.postgres<span class="w"> </span>-U<span class="w"> </span>web_lab3<span class="w"> </span>--auth-local<span class="o">=</span>trust<span class="w"> </span>--auth-host<span class="o">=</span>scram-sha-256<span class="w"> </span>--encoding<span class="o">=</span>UTF8<span class="w"> </span>--locale<span class="o">=</span>C
 pg_ctl<span class="w"> </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres"</span><span class="w"> </span>-l<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.postgres/server.log"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"-h 127.0.0.1 -k /tmp -p 55433"</span><span class="w"> </span>-w<span class="w"> </span>start
 psql<span class="w"> </span>-h<span class="w"> </span>/tmp<span class="w"> </span>-p<span class="w"> </span><span class="m">55433</span><span class="w"> </span>-U<span class="w"> </span>web_lab3<span class="w"> </span>-d<span class="w"> </span>postgres
 </code></pre></div>
 <p>В открывшемся SQL Shell задать пароль роли и создать базы.</p>
-<div class="highlight"><pre><span></span><code>\password web_lab3
+<p><div class="highlight"><pre><span></span><code>\password web_lab3
 CREATE DATABASE web_lab3_school OWNER web_lab3;
 CREATE DATABASE web_lab3_practice31 OWNER web_lab3;
 \q
 </code></pre></div>
-<ol>
-<li>Скопировать <code>school_api/.env.example</code> в <code>school_api/.env</code>, указать пароль роли в <code>DB_PASSWORD</code>. Сгенерировать секретный ключ командой <code>python -c 'import secrets; print(secrets.token_urlsafe(48))'</code> и вставить результат в <code>DJANGO_SECRET_KEY</code>.</li>
-<li>Из <code>school_api</code> выполнить <code>python manage.py migrate</code>, <code>python manage.py seed_demo</code>, затем <code>python manage.py runserver 127.0.0.1:8004</code>. Зарегистрировать пользователя по шагам выше.</li>
-</ol>
+4. Скопировать <code>school_api/.env.example</code> в <code>school_api/.env</code>, указать пароль роли в <code>DB_PASSWORD</code>. Сгенерировать секретный ключ командой <code>python -c 'import secrets; print(secrets.token_urlsafe(48))'</code> и вставить результат в <code>DJANGO_SECRET_KEY</code>.
+5. Из <code>school_api</code> выполнить <code>python manage.py migrate</code>, <code>python manage.py seed_demo</code>, затем <code>python manage.py runserver 127.0.0.1:8004</code>. Зарегистрировать пользователя по шагам выше.</p>
 <h2 id="_16">Соответствие требованиям максимального балла</h2>
 <table>
 <thead>
@@ -1935,12 +1954,15 @@ CREATE DATABASE web_lab3_practice31 OWNER web_lab3;
 </tbody>
 </table>
 <h2 id="_17">Проверка результата</h2>
-<p>На PostgreSQL выполнены 13 автоматических тестов основного приложения. Все тесты завершились с результатом <code>OK</code>. Проверены следующие операции.</p>
+<p>На PostgreSQL выполнен 21 автоматический тест школьного API. Результат - <code>OK</code>. Проверены следующие операции.</p>
 <ul>
 <li>Регистрация, вход, получение данных пользователя и отзыв токена через Djoser.</li>
 <li>Создание, просмотр, изменение и удаление записей всех десяти ресурсов.</li>
 <li>Вложенные ответы, пять аналитических запросов и ведомость успеваемости.</li>
-<li>Ограничения оценок и периодов, изменения и удаление связанных записей.</li>
+<li>Получение оценок одного ученика за все четверти или за выбранную четверть.</li>
+<li>Запрет переноса оценки на другое зачисление или назначение, изменения зачисления с оценками и смены предмета в назначении с уроками или оценками.</li>
+<li>Проверка границ учебного года, порядка четвертей и совпадения названий предметов без учёта регистра.</li>
+<li>Обработка повторных записей, удаление учителя при наличии уроков и проверка замен.</li>
 <li>Повторная загрузка учебных данных и одновременное составление расписания.</li>
 </ul>
 <p>После применения миграций 10 таблиц и 44 столбца сверены со схемой DBML. Проверены типы столбцов и допустимость <code>NULL</code>.</p>
@@ -1949,7 +1971,6 @@ CREATE DATABASE web_lab3_practice31 OWNER web_lab3;
 <p>Для проверки использовались Python 3.13.3, Django 5.2.18, DRF 3.18.3, Djoser 2.3.5 и ReportLab 4.4.9.</p>
 <h2 id="_18">Вывод</h2>
 <p>В ходе работы изучены запросы Django ORM и разработка REST API средствами Django REST Framework. В практических работах выполнены выборки и агрегация данных об автовладельцах и реализовано API для воинов. Для варианта "Завуч школы" описана модель данных в PostgreSQL, реализованы операции CRUD, вложенные ответы, пять запросов по варианту и формирование ведомости в PDF. Регистрация и вход настроены через Djoser. Отчёт оформлен средствами MkDocs.</p>
-<p>Работа защищается лично.</p>
 
 
 
